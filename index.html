@@ -32,6 +32,7 @@
 
       --red: #dc2626;
       --red-bg: #fee2e2;
+      --red-border: #fca5a5;
     }
 
     * {
@@ -254,6 +255,7 @@
     .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
     .dot-green { background: #22c55e; }
     .dot-blue { background: #3b82f6; }
+    .dot-red { background: #ef4444; }
     .dot-orange { background: #f97316; }
 
     /* شبكة المودات: 3 بطاقات بالسطر */
@@ -306,6 +308,12 @@
       box-shadow: inset 0 3px 0 #2563eb;
     }
 
+    .mod-card.state-removed {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      box-shadow: inset 0 3px 0 #dc2626;
+    }
+
     .mod-card.state-prev {
       background: var(--orange-bg);
       border-color: var(--orange-border);
@@ -333,6 +341,10 @@
       text-align: left;
       word-break: break-word;
       color: var(--text);
+    }
+
+    .state-removed .mod-name {
+      color: #7f1d1d;
     }
 
     .mod-filename {
@@ -390,6 +402,7 @@
 
     .tag-new { background: #16a34a; color: #fff; }
     .tag-upd { background: #2563eb; color: #fff; }
+    .tag-rem { background: #dc2626; color: #fff; }
     .tag-prv { background: #ea580c; color: #fff; }
 
     .badges-row {
@@ -425,6 +438,7 @@
 
     .state-added .info-pill,
     .state-updated .info-pill,
+    .state-removed .info-pill,
     .state-prev .info-pill {
       background: rgba(255, 255, 255, 0.7);
       border-color: rgba(15, 23, 42, 0.08);
@@ -465,6 +479,28 @@
       font-weight: 600;
       color: #475569;
       direction: ltr;
+    }
+
+    .removed-hint {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--red);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .removed-icon-badge {
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      border-radius: 9px;
+      background: #fecaca;
+      color: var(--red);
+      border: 1px solid var(--red-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .dl-icon-btn {
@@ -740,11 +776,13 @@
         <div class="filter-row">
           <button class="filter-chip active" onclick="setFilter('all', this)">الكل</button>
           <button class="filter-chip" onclick="setFilter('latest', this)">آخر تحديث فقط</button>
+          <button class="filter-chip" onclick="setFilter('removed', this)">المحذوف فقط</button>
           <button class="filter-chip" onclick="setFilter('prev', this)">التحديث السابق</button>
         </div>
         <div class="legend">
           <span class="legend-item"><span class="dot dot-green"></span>جديد</span>
           <span class="legend-item"><span class="dot dot-blue"></span>محدّث</span>
+          <span class="legend-item"><span class="dot dot-red"></span>محذوف</span>
           <span class="legend-item"><span class="dot dot-orange"></span>كان بآخر تحديث سابق</span>
         </div>
       </div>
@@ -766,6 +804,7 @@
     let allMods = [];
     let latestAdded = new Set();
     let latestUpdated = new Map();
+    let latestRemoved = []; // المودات المحذوفة فعلياً فقط (مو المحدّثة)
     let prevChanged = new Set();
     let prevVersion = '';
     let latestVersion = '';
@@ -898,6 +937,7 @@
     }
 
     function getModState(mod) {
+      if (mod.isRemoved) return 'removed';
       if (latestAdded.has(mod.file)) return 'added';
       if (latestUpdated.has(mod.file)) return 'updated';
       if (prevChanged.has(mod.file)) return 'prev';
@@ -906,18 +946,23 @@
 
     function renderMods() {
       const q = document.getElementById('searchInput').value.toLowerCase().trim();
-      let filtered = allMods.filter(m => m.file.toLowerCase().includes(q));
+
+      // دمج المودات الحالية مع المحذوفة فعلياً فقط من آخر تحديث
+      const removedItems = latestRemoved.map(file => ({ file, isRemoved: true }));
+      let filtered = [...allMods, ...removedItems].filter(m => m.file.toLowerCase().includes(q));
 
       if (currentFilter === 'latest') {
         filtered = filtered.filter(m => {
           const s = getModState(m);
-          return s === 'added' || s === 'updated';
+          return s === 'added' || s === 'updated' || s === 'removed';
         });
+      } else if (currentFilter === 'removed') {
+        filtered = filtered.filter(m => getModState(m) === 'removed');
       } else if (currentFilter === 'prev') {
         filtered = filtered.filter(m => getModState(m) === 'prev');
       }
 
-      const order = { added: 0, updated: 1, prev: 2, normal: 3 };
+      const order = { added: 0, updated: 1, removed: 2, prev: 3, normal: 4 };
       filtered.sort((a, b) => {
         const diff = order[getModState(a)] - order[getModState(b)];
         if (diff !== 0) return diff;
@@ -951,6 +996,8 @@
               </button>
             </div>
           `;
+        } else if (state === 'removed') {
+          tagHtml = `<span class="status-tag tag-rem">محذوف • v${latestVersion}</span>`;
         } else if (state === 'prev') {
           tagHtml = `<span class="status-tag tag-prv">آخر تحديث سابق • v${prevVersion}</span>`;
         }
@@ -961,6 +1008,27 @@
           parsed.loader ? `<span class="info-pill">${parsed.loader}</span>` : ''
         ].filter(Boolean).join('');
 
+        const footerHtml = state === 'removed'
+          ? `
+            <div class="card-footer">
+              <span class="removed-hint">
+                <span class="material-symbols-rounded" style="font-size:17px">warning</span>
+                احذفه من مجلد mods
+              </span>
+              <span class="removed-icon-badge" title="تم حذف المود من السيرفر">
+                <span class="material-symbols-rounded" style="font-size:20px">delete</span>
+              </span>
+            </div>
+          `
+          : `
+            <div class="card-footer">
+              <span class="file-size">${formatSize(m.size)}</span>
+              <a class="dl-icon-btn" href="${m.url}" target="_blank" rel="noopener" title="تحميل ${escapeAttr(m.file)}" aria-label="تحميل ${escapeAttr(m.file)}">
+                <span class="material-symbols-rounded" style="font-size:20px">download</span>
+              </a>
+            </div>
+          `;
+
         return `
           <div class="mod-card ${cardClass}" title="${escapeAttr(m.file)}">
             <div>
@@ -970,7 +1038,7 @@
                   <div class="mod-name">${parsed.name}</div>
                   <div class="mod-filename">${m.file}</div>
                 </div>
-                <button type="button" class="copy-btn" data-copy="${escapeAttr(parsed.name)}" onclick="copyText(this)" title="نسخ اسم المود" aria-label="نسخ اسم المود">
+                <button type="button" class="copy-btn" data-copy="${escapeAttr(state === 'removed' ? m.file : parsed.name)}" onclick="copyText(this)" title="${state === 'removed' ? 'نسخ اسم الملف المحذوف' : 'نسخ اسم المود'}" aria-label="${state === 'removed' ? 'نسخ اسم الملف المحذوف' : 'نسخ اسم المود'}">
                   <span class="material-symbols-rounded">content_copy</span>
                 </button>
               </div>
@@ -978,12 +1046,7 @@
               ${oldRefHtml ? `<div style="margin-top:8px;">${oldRefHtml}</div>` : ''}
             </div>
 
-            <div class="card-footer">
-              <span class="file-size">${formatSize(m.size)}</span>
-              <a class="dl-icon-btn" href="${m.url}" target="_blank" rel="noopener" title="تحميل ${escapeAttr(m.file)}" aria-label="تحميل ${escapeAttr(m.file)}">
-                <span class="material-symbols-rounded" style="font-size:20px">download</span>
-              </a>
-            </div>
+            ${footerHtml}
           </div>
         `;
       }).join('');
@@ -1072,6 +1135,11 @@
         latestVersion = latest.version;
         latestAdded = new Set(latest.added || []);
         latestUpdated = new Map((latest.updated || []).map(u => [u.to, u.from]));
+
+        // المحذوفة فعلياً فقط (بدون المودات الموجودة حالياً أو ضمن المحدّثة)
+        const currentFiles = new Set(allMods.map(m => m.file));
+        const updatedOldFiles = new Set((latest.updated || []).map(u => u.from));
+        latestRemoved = (latest.removed || []).filter(f => !currentFiles.has(f) && !updatedOldFiles.has(f));
 
         if (logData.length >= 3) {
           const prev = logData[1];
