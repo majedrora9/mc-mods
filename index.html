@@ -11,7 +11,7 @@
   <style>
     :root {
       --bg: #f4f7fc;
-      --surface: rgba(255, 255, 255, 0.9);
+      --surface: rgba(255, 255, 255, 0.88);
       --border: #e2e8f0;
       --primary: #286ee0;
       --primary-hover: #4a8df8;
@@ -34,39 +34,110 @@
       --red-bg: #fee2e2;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'IBM Plex Sans Arabic', sans-serif; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+    }
+
+    /* Custom Scrollbar (Slider) */
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(40, 110, 224, 0.45) #e9eff8;
+      scroll-behavior: smooth;
+    }
+
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #e9eff8;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #4a8df8, #286ee0);
+      border-radius: 999px;
+      border: 2px solid #e9eff8;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, #286ee0, #1d4ed8);
+    }
 
     body {
       background: linear-gradient(135deg, #eef4ff 0%, #f8fafc 100%);
       color: var(--text);
       min-height: 100vh;
-      padding: 20px 14px 60px;
+      padding: 22px 14px 64px;
     }
 
-    .container { max-width: 1020px; margin: 0 auto; }
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
 
     header {
       background: var(--surface);
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px 22px;
+      border-radius: 18px;
+      padding: 20px 24px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 14px;
       margin-bottom: 16px;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
     }
 
-    .title-group h1 { font-size: 1.45rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
-    .title-group p { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+    .title-group h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .title-group p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .zip-btn {
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      padding: 9px 16px;
+      border-radius: 11px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background 0.18s, transform 0.15s;
+    }
+
+    .zip-btn:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
 
     .version-badge {
       background: #e0ecff;
       color: var(--primary);
-      padding: 6px 14px;
+      padding: 7px 14px;
       border-radius: 999px;
       font-weight: 700;
       font-size: 0.95rem;
@@ -84,7 +155,7 @@
       background: #fff;
       color: var(--muted);
       padding: 9px 18px;
-      border-radius: 10px;
+      border-radius: 11px;
       font-weight: 600;
       font-size: 0.92rem;
       cursor: pointer;
@@ -104,9 +175,9 @@
       background: var(--surface);
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
     }
 
     .search-box {
@@ -124,15 +195,19 @@
 
     .search-box input {
       width: 100%;
-      padding: 11px 44px 11px 14px;
+      padding: 12px 44px 12px 14px;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.93rem;
+      border-radius: 12px;
+      font-size: 0.94rem;
       outline: none;
       background: #fff;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
 
-    .search-box input:focus { border-color: var(--primary); }
+    .search-box input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(40, 110, 224, 0.12);
+    }
 
     .controls-bar {
       display: flex;
@@ -140,7 +215,7 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .filter-row {
@@ -153,9 +228,9 @@
       border: 1px solid var(--border);
       background: #fff;
       color: var(--muted);
-      padding: 5px 13px;
+      padding: 6px 14px;
       border-radius: 999px;
-      font-size: 0.83rem;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s;
@@ -171,7 +246,7 @@
       display: flex;
       gap: 12px;
       flex-wrap: wrap;
-      font-size: 0.78rem;
+      font-size: 0.79rem;
       color: var(--muted);
     }
 
@@ -181,105 +256,178 @@
     .dot-blue { background: #3b82f6; }
     .dot-orange { background: #f97316; }
 
-    /* قائمة المستطيلات المتراصة */
-    .mod-list {
-      display: flex;
-      flex-direction: column;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      background: #fff;
+    /* شبكة المودات: 3 بطاقات بالسطر */
+    .mod-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
     }
 
-    .mod-row {
+    @media (max-width: 960px) {
+      .mod-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 620px) {
+      .mod-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mod-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
       display: flex;
-      align-items: center;
+      flex-direction: column;
       justify-content: space-between;
       gap: 12px;
-      padding: 10px 14px;
-      border-bottom: 1px solid var(--border);
-      background: #fff;
-      transition: filter 0.15s;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
     }
 
-    .mod-row:last-child { border-bottom: none; }
-    .mod-row:hover { filter: brightness(0.98); }
+    .mod-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.06);
+      border-color: #cbd5e1;
+    }
 
-    /* ألوان المستطيل كامل حسب الحالة */
-    .mod-row.state-added {
+    /* ألوان البطاقة كاملة حسب الحالة */
+    .mod-card.state-added {
       background: var(--green-bg);
-      border-bottom-color: var(--green-border);
-      box-shadow: inset 4px 0 0 #16a34a;
+      border-color: var(--green-border);
+      box-shadow: inset 0 3px 0 #16a34a;
     }
 
-    .mod-row.state-updated {
+    .mod-card.state-updated {
       background: var(--blue-bg);
-      border-bottom-color: var(--blue-border);
-      box-shadow: inset 4px 0 0 #2563eb;
+      border-color: var(--blue-border);
+      box-shadow: inset 0 3px 0 #2563eb;
     }
 
-    .mod-row.state-prev {
+    .mod-card.state-prev {
       background: var(--orange-bg);
-      border-bottom-color: var(--orange-border);
-      box-shadow: inset 4px 0 0 #ea580c;
+      border-color: var(--orange-border);
+      box-shadow: inset 0 3px 0 #ea580c;
     }
 
-    .mod-info {
-      flex: 1;
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mod-title-wrap {
       min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .mod-top {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      flex: 1;
     }
 
     .mod-name {
-      font-weight: 600;
-      font-size: 0.92rem;
+      font-weight: 700;
+      font-size: 0.96rem;
+      line-height: 1.35;
       direction: ltr;
       text-align: left;
-      word-break: break-all;
+      word-break: break-word;
       color: var(--text);
     }
 
-    .mod-meta {
-      font-size: 0.78rem;
-      color: #475569;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .old-ref {
+    .mod-filename {
+      font-size: 0.72rem;
+      color: var(--muted);
       direction: ltr;
       text-align: left;
-      opacity: 0.85;
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .status-tag {
       font-size: 0.72rem;
       font-weight: 700;
       padding: 2px 8px;
-      border-radius: 6px;
+      border-radius: 999px;
       white-space: nowrap;
+      display: inline-block;
+      margin-bottom: 6px;
     }
 
     .tag-new { background: #16a34a; color: #fff; }
     .tag-upd { background: #2563eb; color: #fff; }
     .tag-prv { background: #ea580c; color: #fff; }
 
-    /* مربع أيقونة التحميل */
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      direction: ltr;
+      justify-content: flex-end;
+    }
+
+    .info-pill {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 7px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+      white-space: nowrap;
+    }
+
+    .info-pill.ver {
+      background: #eff6ff;
+      color: var(--primary);
+      border-color: #bfdbfe;
+    }
+
+    .info-pill.mc {
+      background: #f0fdf4;
+      color: #15803d;
+      border-color: #bbf7d0;
+    }
+
+    .state-added .info-pill,
+    .state-updated .info-pill,
+    .state-prev .info-pill {
+      background: rgba(255, 255, 255, 0.7);
+      border-color: rgba(15, 23, 42, 0.08);
+    }
+
+    .old-ref {
+      font-size: 0.73rem;
+      color: #1e40af;
+      direction: ltr;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 7px;
+      padding: 4px 8px;
+      word-break: break-all;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(100, 116, 139, 0.25);
+    }
+
+    .file-size {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #475569;
+      direction: ltr;
+    }
+
     .dl-icon-btn {
-      width: 38px;
-      height: 38px;
-      min-width: 38px;
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
       border-radius: 9px;
       background: #eef4ff;
       color: var(--primary);
@@ -322,7 +470,7 @@
     .release-block {
       border: 1px solid var(--border);
       background: #fff;
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 16px;
       margin-bottom: 12px;
     }
@@ -356,7 +504,12 @@
     .change-list li { font-size: 0.86rem; direction: ltr; text-align: left; color: #334155; word-break: break-all; }
 
     .hidden { display: none; }
-    .empty { text-align: center; color: var(--muted); padding: 30px 10px; }
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--muted);
+      padding: 34px 10px;
+    }
   </style>
 </head>
 <body>
@@ -369,20 +522,18 @@
         </h1>
         <p id="stats">جاري تحميل البيانات...</p>
       </div>
-      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-  <a href="https://github.com/majedrora9/mc-mods/releases/download/mods-latest/mods-pack.zip"
-     target="_blank" rel="noopener"
-     style="background:var(--primary); color:#fff; text-decoration:none; padding:8px 16px; border-radius:10px; font-size:0.9rem; font-weight:600; display:inline-flex; align-items:center; gap:6px;">
-    <span class="material-symbols-rounded" style="font-size:19px">folder_zip</span>
-    تحميل الكل (ZIP)
-  </a>
-  <div class="version-badge" id="currentVersion">v1.5.0</div>
-</div>
+      <div class="header-actions">
+        <a class="zip-btn" href="https://github.com/majedrora9/mc-mods/releases/download/mods-latest/mods-pack.zip" target="_blank" rel="noopener">
+          <span class="material-symbols-rounded" style="font-size:19px">folder_zip</span>
+          تحميل الكل (ZIP)
+        </a>
+        <div class="version-badge" id="currentVersion">v1.5.0</div>
+      </div>
     </header>
 
     <div class="tabs">
       <button class="tab-btn active" onclick="switchTab('mods', this)">
-        <span class="material-symbols-rounded">list</span>
+        <span class="material-symbols-rounded">grid_view</span>
         المودات الحالية
       </button>
       <button class="tab-btn" onclick="switchTab('changelog', this)">
@@ -394,7 +545,7 @@
     <div id="tab-mods" class="card">
       <div class="search-box">
         <span class="material-symbols-rounded">search</span>
-        <input type="text" id="searchInput" placeholder="ابحث عن اسم المود..." oninput="renderMods()" />
+        <input type="text" id="searchInput" placeholder="ابحث عن اسم المود أو الإصدار..." oninput="renderMods()" />
       </div>
 
       <div class="controls-bar">
@@ -410,7 +561,7 @@
         </div>
       </div>
 
-      <div id="modList" class="mod-list"></div>
+      <div id="modList" class="mod-grid"></div>
     </div>
 
     <div id="tab-changelog" class="card hidden">
@@ -421,7 +572,7 @@
   <script>
     let allMods = [];
     let latestAdded = new Set();
-    let latestUpdated = new Map(); // الجديد -> القديم
+    let latestUpdated = new Map();
     let prevChanged = new Set();
     let prevVersion = '';
     let latestVersion = '';
@@ -433,7 +584,64 @@
     }
 
     function formatDate(iso) {
-      return new Date(iso).toLocaleDateString('ar-SY', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+      return new Date(iso).toLocaleDateString('ar-SY', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    }
+
+    function parseModFilename(filename) {
+      let clean = filename.replace(/\.jar$/i, '');
+
+      // استخراج اللودر
+      let loader = '';
+      const loaderMatch = clean.match(/(?:^|[-_+])(neoforge|forge|fabric|quilt)(?=$|[-_+])/i);
+      if (loaderMatch) {
+        const l = loaderMatch[1].toLowerCase();
+        loader = l === 'neoforge' ? 'NeoForge' : l.charAt(0).toUpperCase() + l.slice(1);
+      }
+
+      // استخراج إصدار ماينكرافت مثل +mc1.21.1 أو -1.21.1
+      let mcVersion = '';
+      const mcExplicit = clean.match(/(?:^|[-_+])mc[-_]?(\d+\.\d+(?:\.\d+)?)/i);
+      if (mcExplicit) {
+        mcVersion = mcExplicit[1];
+        clean = clean.replace(mcExplicit[0], '');
+      } else {
+        const mcAuto = clean.match(/(?:^|[-_+])(1\.(?:1[6-9]|2[0-9])(?:\.\d+)?)(?=$|[-_+])/);
+        if (mcAuto) {
+          mcVersion = mcAuto[1];
+          clean = clean.replace(mcAuto[0], '');
+        }
+      }
+
+      // إزالة كلمات اللودر المكررة من النص
+      clean = clean.replace(/(?:^|[-_+])(neoforge|forge|fabric|quilt)(?=$|[-_+])/gi, '');
+      clean = clean.replace(/[-_+]{2,}/g, '-').replace(/^[-_+]+|[-_+]+$/g, '');
+
+      // فصل اسم المود عن إصدار المود
+      let displayName = clean;
+      let modVersion = '';
+      const verMatch = clean.match(/^(.*?)[-_+]+v?(\d+\.\d+(?:[\.\-_+a-zA-Z0-9]*))$/);
+      if (verMatch && verMatch[1].trim().length > 0) {
+        displayName = verMatch[1];
+        modVersion = verMatch[2];
+      }
+
+      displayName = displayName
+        .replace(/[-_]+/g, ' ')
+        .trim()
+        .replace(/\b\w/g, c => c.toUpperCase());
+
+      return {
+        name: displayName || filename.replace(/\.jar$/i, ''),
+        version: modVersion,
+        mcVersion,
+        loader
+      };
     }
 
     function switchTab(tab, btn) {
@@ -470,7 +678,6 @@
         filtered = filtered.filter(m => getModState(m) === 'prev');
       }
 
-      // ترتيب: الجديد (أخضر) ← المحدّث (أزرق) ← التحديث السابق (أورنجي) ← العادي (أبيض)
       const order = { added: 0, updated: 1, prev: 2, normal: 3 };
       filtered.sort((a, b) => {
         const diff = order[getModState(a)] - order[getModState(b)];
@@ -486,35 +693,47 @@
 
       container.innerHTML = filtered.map(m => {
         const state = getModState(m);
-        const rowClass = state === 'normal' ? '' : `state-${state}`;
+        const cardClass = state === 'normal' ? '' : `state-${state}`;
+        const parsed = parseModFilename(m.file);
 
         let tagHtml = '';
-        let extraMeta = '';
+        let oldRefHtml = '';
 
         if (state === 'added') {
           tagHtml = `<span class="status-tag tag-new">جديد • v${latestVersion}</span>`;
         } else if (state === 'updated') {
           tagHtml = `<span class="status-tag tag-upd">محدّث • v${latestVersion}</span>`;
-          extraMeta = `<span class="old-ref">القديم: ${latestUpdated.get(m.file)}</span>`;
+          oldRefHtml = `<div class="old-ref">القديم: ${latestUpdated.get(m.file)}</div>`;
         } else if (state === 'prev') {
           tagHtml = `<span class="status-tag tag-prv">آخر تحديث سابق • v${prevVersion}</span>`;
         }
 
+        const pills = [
+          parsed.version ? `<span class="info-pill ver">v${parsed.version}</span>` : '',
+          parsed.mcVersion ? `<span class="info-pill mc">MC ${parsed.mcVersion}</span>` : '',
+          parsed.loader ? `<span class="info-pill">${parsed.loader}</span>` : ''
+        ].filter(Boolean).join('');
+
         return `
-          <div class="mod-row ${rowClass}">
-            <div class="mod-info">
-              <div class="mod-top">
-                <span class="mod-name">${m.file}</span>
-                ${tagHtml}
+          <div class="mod-card ${cardClass}" title="${m.file}">
+            <div>
+              ${tagHtml}
+              <div class="card-head">
+                <div class="mod-title-wrap">
+                  <div class="mod-name">${parsed.name}</div>
+                  <div class="mod-filename">${m.file}</div>
+                </div>
               </div>
-              <div class="mod-meta">
-                <span>${formatSize(m.size)}</span>
-                ${extraMeta}
-              </div>
+              ${pills ? `<div class="badges-row" style="margin-top:10px;">${pills}</div>` : ''}
+              ${oldRefHtml ? `<div style="margin-top:8px;">${oldRefHtml}</div>` : ''}
             </div>
-            <a class="dl-icon-btn" href="${m.url}" target="_blank" rel="noopener" title="تحميل ${m.file}" aria-label="تحميل ${m.file}">
-              <span class="material-symbols-rounded" style="font-size:20px">download</span>
-            </a>
+
+            <div class="card-footer">
+              <span class="file-size">${formatSize(m.size)}</span>
+              <a class="dl-icon-btn" href="${m.url}" target="_blank" rel="noopener" title="تحميل ${m.file}" aria-label="تحميل ${m.file}">
+                <span class="material-symbols-rounded" style="font-size:20px">download</span>
+              </a>
+            </div>
           </div>
         `;
       }).join('');
@@ -578,15 +797,12 @@
       allMods = modsData.mods || [];
       latestVersion = modsData.version;
 
-      // تجاهل أول سجل رفع أساسي (تبع المودات المرفوعة أول مرة) عشان يضلوا باللون العادي
-      const isOnlyBaseline = logData.length === 1;
       if (logData.length >= 2) {
         const latest = logData[0];
         latestVersion = latest.version;
         latestAdded = new Set(latest.added || []);
         latestUpdated = new Map((latest.updated || []).map(u => [u.to, u.from]));
 
-        // الإصدار السابق يتفعّل فقط إذا ما كان هو نفسه أول رفع أساسي
         if (logData.length >= 3) {
           const prev = logData[1];
           prevVersion = prev.version;
@@ -595,9 +811,6 @@
             ...(prev.updated || []).map(u => u.to)
           ]);
         }
-      } else if (!isOnlyBaseline && logData.length === 1) {
-        // احتياطي لو كان فاضي
-        latestAdded = new Set();
       }
 
       document.getElementById('currentVersion').textContent = 'v' + modsData.version;
