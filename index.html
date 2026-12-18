@@ -316,7 +316,8 @@
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+      direction: ltr;
     }
 
     .mod-title-wrap {
@@ -343,6 +344,38 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    /* زر النسخ */
+    .copy-btn {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      border-radius: 7px;
+      border: 1px solid rgba(100, 116, 139, 0.25);
+      background: rgba(255, 255, 255, 0.75);
+      color: #475569;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .copy-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .copy-btn.copied {
+      background: #16a34a;
+      color: #fff;
+      border-color: #16a34a;
+    }
+
+    .copy-btn .material-symbols-rounded {
+      font-size: 16px;
     }
 
     .status-tag {
@@ -402,10 +435,20 @@
       color: #1e40af;
       direction: ltr;
       text-align: left;
-      background: rgba(255, 255, 255, 0.6);
-      border-radius: 7px;
-      padding: 4px 8px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(37, 99, 235, 0.18);
+      border-radius: 8px;
+      padding: 5px 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .old-ref-text {
+      min-width: 0;
       word-break: break-all;
+      line-height: 1.35;
     }
 
     .card-footer {
@@ -498,7 +541,6 @@
       box-shadow: 0 6px 18px rgba(40, 110, 224, 0.06);
     }
 
-    /* النقطة المربوطة بالخط المنقّط */
     .release-block::before {
       content: '';
       position: absolute;
@@ -520,7 +562,6 @@
       box-shadow: 0 0 0 4px rgba(40, 110, 224, 0.15);
     }
 
-    /* وصلة أفقية صغيرة بين النقطة والبطاقة */
     .release-block::after {
       content: '';
       position: absolute;
@@ -618,6 +659,38 @@
     .change-list { list-style: none; display: grid; gap: 5px; padding-right: 4px; }
     .change-list li { font-size: 0.86rem; direction: ltr; text-align: left; color: #334155; word-break: break-all; }
 
+    /* إشعار النسخ (Toast) */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 9999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast .material-symbols-rounded {
+      color: #4ade80;
+      font-size: 19px;
+    }
+
     .hidden { display: none; }
     .empty {
       grid-column: 1 / -1;
@@ -684,6 +757,11 @@
     </div>
   </div>
 
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span class="material-symbols-rounded">check_circle</span>
+    <span id="toastText">تم النسخ</span>
+  </div>
+
   <script>
     let allMods = [];
     let latestAdded = new Set();
@@ -692,6 +770,7 @@
     let prevVersion = '';
     let latestVersion = '';
     let currentFilter = 'all';
+    let toastTimer = null;
 
     function formatSize(bytes) {
       if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
@@ -711,6 +790,46 @@
       const hh = String(hours).padStart(2, '0');
 
       return `${dd}/${mm}/${yyyy} - ${hh}:${minutes} ${ampm}`;
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+    }
+
+    async function copyText(btn) {
+      const text = btn.dataset.copy;
+      if (!text) return;
+
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+
+      const icon = btn.querySelector('.material-symbols-rounded');
+      btn.classList.add('copied');
+      if (icon) icon.textContent = 'check';
+      showToast(`تم نسخ: ${text}`);
+
+      setTimeout(() => {
+        btn.classList.remove('copied');
+        if (icon) icon.textContent = 'content_copy';
+      }, 1500);
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
     function parseModFilename(filename) {
@@ -822,8 +941,16 @@
         if (state === 'added') {
           tagHtml = `<span class="status-tag tag-new">جديد • v${latestVersion}</span>`;
         } else if (state === 'updated') {
+          const oldName = latestUpdated.get(m.file);
           tagHtml = `<span class="status-tag tag-upd">محدّث • v${latestVersion}</span>`;
-          oldRefHtml = `<div class="old-ref">القديم: ${latestUpdated.get(m.file)}</div>`;
+          oldRefHtml = `
+            <div class="old-ref">
+              <span class="old-ref-text">القديم: ${oldName}</span>
+              <button type="button" class="copy-btn" data-copy="${escapeAttr(oldName)}" onclick="copyText(this)" title="نسخ اسم الملف القديم" aria-label="نسخ اسم الملف القديم">
+                <span class="material-symbols-rounded">content_copy</span>
+              </button>
+            </div>
+          `;
         } else if (state === 'prev') {
           tagHtml = `<span class="status-tag tag-prv">آخر تحديث سابق • v${prevVersion}</span>`;
         }
@@ -835,7 +962,7 @@
         ].filter(Boolean).join('');
 
         return `
-          <div class="mod-card ${cardClass}" title="${m.file}">
+          <div class="mod-card ${cardClass}" title="${escapeAttr(m.file)}">
             <div>
               ${tagHtml}
               <div class="card-head">
@@ -843,6 +970,9 @@
                   <div class="mod-name">${parsed.name}</div>
                   <div class="mod-filename">${m.file}</div>
                 </div>
+                <button type="button" class="copy-btn" data-copy="${escapeAttr(parsed.name)}" onclick="copyText(this)" title="نسخ اسم المود" aria-label="نسخ اسم المود">
+                  <span class="material-symbols-rounded">content_copy</span>
+                </button>
               </div>
               ${pills ? `<div class="badges-row" style="margin-top:10px;">${pills}</div>` : ''}
               ${oldRefHtml ? `<div style="margin-top:8px;">${oldRefHtml}</div>` : ''}
@@ -850,7 +980,7 @@
 
             <div class="card-footer">
               <span class="file-size">${formatSize(m.size)}</span>
-              <a class="dl-icon-btn" href="${m.url}" target="_blank" rel="noopener" title="تحميل ${m.file}" aria-label="تحميل ${m.file}">
+              <a class="dl-icon-btn" href="${m.url}" target="_blank" rel="noopener" title="تحميل ${escapeAttr(m.file)}" aria-label="تحميل ${escapeAttr(m.file)}">
                 <span class="material-symbols-rounded" style="font-size:20px">download</span>
               </a>
             </div>
