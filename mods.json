@@ -1,6 +1,6 @@
 {
-  "version": "1.5.0",
-  "updatedAt": "2026-12-18T08:01:24.633Z",
+  "version": "1.5.1",
+  "updatedAt": "2026-12-18T08:38:19.684Z",
   "repo": "majedrora9/mc-mods",
   "releaseTag": "mods-latest",
   "mods": [
@@ -27,14 +27,14 @@
     },
     {
       "file": "another_furniture-neoforge-4.0.3.jar",
-      "baseName": "another_furniture-neoforge",
+      "baseName": "another_furniture",
       "size": 2422436,
       "hash": "a416cb33333d7a489c7a7314e918f564787838630b014c281b83adde014457d0",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/another_furniture-neoforge-4.0.3.jar"
     },
     {
       "file": "appleskin-neoforge-mc1.21-3.0.9.jar",
-      "baseName": "appleskin-neoforge",
+      "baseName": "appleskin",
       "size": 75804,
       "hash": "38b48dd6231341c9f964ce6e42c57ec866c6cc8f72bec938390a59bafb3922df",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/appleskin-neoforge-mc1.21-3.0.9.jar"
@@ -55,7 +55,7 @@
     },
     {
       "file": "balm-neoforge-1.21.1-21.0.67.jar",
-      "baseName": "balm-neoforge",
+      "baseName": "balm",
       "size": 786010,
       "hash": "eaae887582a67a02f55a970ec2d7353f1886a99924ed6144aa4d898266606c34",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/balm-neoforge-1.21.1-21.0.67.jar"
@@ -68,11 +68,11 @@
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/better-advanced-tooltips-2101.1.0-build.5.jar"
     },
     {
-      "file": "BuildingWands_3.3.1_release_neoforge_1.21.1.jar",
+      "file": "BuildingWands_3.3.4_release_neoforge_1.21.1.jar",
       "baseName": "buildingwands",
-      "size": 1827230,
-      "hash": "6d396f8825eb806f6d2f263da5958037f7bb7af6eab857e167ee87fc9d755f2a",
-      "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/BuildingWands_3.3.1_release_neoforge_1.21.1.jar"
+      "size": 1868566,
+      "hash": "911617caa5b4a9547b36a3626c8e2eb069015c063658a169feb785fe2e49d249",
+      "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/BuildingWands_3.3.4_release_neoforge_1.21.1.jar"
     },
     {
       "file": "burnt_basic-1.10.5.4-neoforge-1.21.1.jar",
@@ -83,28 +83,28 @@
     },
     {
       "file": "c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar",
-      "baseName": "c",
+      "baseName": "c2me",
       "size": 3717706,
       "hash": "a04533b015e8e4d411d571c081c3ff7b28fb42ab6dea0046a3cde3e54166befd",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar"
     },
     {
       "file": "carryon-neoforge-1.21.1-2.2.6.13.jar",
-      "baseName": "carryon-neoforge",
+      "baseName": "carryon",
       "size": 361486,
       "hash": "d4f9576b6593db9486a89d35c1d84c31ee89141d99dbae2aa470350ab53c4e09",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/carryon-neoforge-1.21.1-2.2.6.13.jar"
     },
     {
       "file": "cbc_at_Neoforge_1.21.1_0.1.4c.jar",
-      "baseName": "cbc_at_neoforge",
+      "baseName": "cbc_at",
       "size": 1438535,
       "hash": "88fb40b3353308c90d68f4512b78b63fd7278d05915d9d8628cecab9508ee58f",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/cbc_at_Neoforge_1.21.1_0.1.4c.jar"
     },
     {
       "file": "Chunky-NeoForge-1.4.23.jar",
-      "baseName": "chunky-neoforge",
+      "baseName": "chunky",
       "size": 340572,
       "hash": "d72f235cf1f56f2c374f52c00bdda5034524b28142305a84cfc123a3f92ad274",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/Chunky-NeoForge-1.4.23.jar"
@@ -132,7 +132,7 @@
     },
     {
       "file": "Controlling-neoforge-1.21.1-19.0.7.jar",
-      "baseName": "controlling-neoforge",
+      "baseName": "controlling",
       "size": 77540,
       "hash": "369bbadd4b389884dcbe84f3d9fb0133167af9bc9b37d6912f44d35c9bb62aef",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/Controlling-neoforge-1.21.1-19.0.7.jar"
@@ -251,52 +251,52 @@
     },
     {
       "file": "curios-neoforge-9.6.1+1.21.1.jar",
-      "baseName": "curios-neoforge",
+      "baseName": "curios",
       "size": 411934,
       "hash": "84188457b9ef22e74113f1856fca7ffeb1195445627bfdf976f2e3006f0f3f5b",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/curios-neoforge-9.6.1%2B1.21.1.jar"
     },
     {
       "file": "display_case-neoforge-1.21.1-1.2.jar",
-      "baseName": "display_case-neoforge",
+      "baseName": "display_case",
       "size": 52914,
       "hash": "3782905033b366c6f7383ef11102f381d85b5fe306446ec86527f043a8774ed8",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/display_case-neoforge-1.21.1-1.2.jar"
     },
     {
       "file": "earthworks-neoforge-1.21.1-0.6.0-alpha.7.jar",
-      "baseName": "earthworks-neoforge",
+      "baseName": "earthworks",
       "size": 2162421,
       "hash": "81539a2757804b7b1bbb2004ccb6b4676fc8b18e676f12587ca15c9c7803d9e3",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/earthworks-neoforge-1.21.1-0.6.0-alpha.7.jar"
     },
     {
-      "file": "easy_npc_bundle-neoforge-1.21.1-7.21.0.jar",
-      "baseName": "easy_npc_bundle-neoforge",
-      "size": 25222,
-      "hash": "57ac604f729bc502da46156bdcbf8d94473ab7ccb3d14e91297a03236802d92b",
-      "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/easy_npc_bundle-neoforge-1.21.1-7.21.0.jar"
+      "file": "easy_npc_bundle-neoforge-1.21.1-7.22.2.jar",
+      "baseName": "easy_npc_bundle",
+      "size": 25225,
+      "hash": "acdd5de92e095a344b25f13ca8bfdddcc979ffac48bf229654bc3b2868331925",
+      "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/easy_npc_bundle-neoforge-1.21.1-7.22.2.jar"
     },
     {
-      "file": "easy_npc_config_ui-neoforge-1.21.1-7.21.0.jar",
-      "baseName": "easy_npc_config_ui-neoforge",
-      "size": 1198750,
-      "hash": "966324db50725c074e7800689bc3cb86bd0f19812a97486bfee2622e5004fc50",
-      "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/easy_npc_config_ui-neoforge-1.21.1-7.21.0.jar"
+      "file": "easy_npc_config_ui-neoforge-1.21.1-7.22.2.jar",
+      "baseName": "easy_npc_config_ui",
+      "size": 1040869,
+      "hash": "9af898417b0dbb766c533630a017fd42175c69e4fbf080cbc1b3ae3480ca5ee4",
+      "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/easy_npc_config_ui-neoforge-1.21.1-7.22.2.jar"
     },
     {
-      "file": "easy_npc-neoforge-1.21.1-7.21.0.jar",
-      "baseName": "easy_npc-neoforge",
-      "size": 3203122,
-      "hash": "8d37920a0d1a9bd19e115773c2f6a0abca5dab426d515b8135032327e9b2cdbb",
-      "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/easy_npc-neoforge-1.21.1-7.21.0.jar"
+      "file": "easy_npc-neoforge-1.21.1-7.22.2.jar",
+      "baseName": "easy_npc",
+      "size": 3184294,
+      "hash": "b2205813baaf2ad654f000b63a0f599c057137793e486d963a50613f3ed5e7ff",
+      "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/easy_npc-neoforge-1.21.1-7.22.2.jar"
     },
     {
-      "file": "effortless-1.21.1-4.1.1.jar",
+      "file": "effortless-1.21.1-4.2.0.jar",
       "baseName": "effortless",
-      "size": 2383698,
-      "hash": "82d6b1974160efd852ad5df99aee451efe884e0406cbc216481c8e76dc3ba8cd",
-      "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/effortless-1.21.1-4.1.1.jar"
+      "size": 2449897,
+      "hash": "5bd2ba58619219ff437edf9da085428d48a171b29f47837e947d73a43d7d4fed",
+      "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/effortless-1.21.1-4.2.0.jar"
     },
     {
       "file": "enderio-8.2.14-beta.jar",
@@ -314,7 +314,7 @@
     },
     {
       "file": "entityculling-neoforge-1.12.2-mc1.21.1.jar",
-      "baseName": "entityculling-neoforge",
+      "baseName": "entityculling",
       "size": 1524256,
       "hash": "9b4cf7678e8d3e5ee6a2110ca56d5be247c89bce28269804723f2c16c4c2f914",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/entityculling-neoforge-1.12.2-mc1.21.1.jar"
@@ -328,7 +328,7 @@
     },
     {
       "file": "excompressum-neoforge-1.21.1-21.1.15.0.jar",
-      "baseName": "excompressum-neoforge",
+      "baseName": "excompressum",
       "size": 716398,
       "hash": "135198718555ecce524d7b965ec62f5dd1d159710a0146dff3745316797c6e33",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/excompressum-neoforge-1.21.1-21.1.15.0.jar"
@@ -384,28 +384,28 @@
     },
     {
       "file": "ftb-library-neoforge-2101.1.37.jar",
-      "baseName": "ftb-library-neoforge",
+      "baseName": "ftb-library",
       "size": 1439881,
       "hash": "624c2d2d1cbadb946d967e17757bd5b2d129d4d3ed71f2da0c70607d04476ac2",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/ftb-library-neoforge-2101.1.37.jar"
     },
     {
       "file": "ftb-quests-neoforge-2101.1.36.jar",
-      "baseName": "ftb-quests-neoforge",
+      "baseName": "ftb-quests",
       "size": 1609984,
       "hash": "6a39982c4b3afc00b1e788041a4f0d394e1659e3b3a6e5d078cd790bc36d0018",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/ftb-quests-neoforge-2101.1.36.jar"
     },
     {
       "file": "ftb-teams-neoforge-2101.1.11.jar",
-      "baseName": "ftb-teams-neoforge",
+      "baseName": "ftb-teams",
       "size": 308236,
       "hash": "e6bcd670493624e6906df872a9c6af4a33fe6405cac57a32c59cd4cd5838c655",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/ftb-teams-neoforge-2101.1.11.jar"
     },
     {
       "file": "ftb-xmod-compat-neoforge-21.1.13.jar",
-      "baseName": "ftb-xmod-compat-neoforge",
+      "baseName": "ftb-xmod-compat",
       "size": 148504,
       "hash": "c8a72a4e296001129e3daa662063343ceedac3a31f803bd5976c62b5eb9e5e21",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/ftb-xmod-compat-neoforge-21.1.13.jar"
@@ -440,17 +440,17 @@
     },
     {
       "file": "immersive_aircraft-neoforge-1.7.0+1.21.1.jar",
-      "baseName": "immersive_aircraft-neoforge",
+      "baseName": "immersive_aircraft",
       "size": 2543237,
       "hash": "27c8e60eb1b86eeb12ab916af0d057a08cb64df5cc4a38616a370b42c00a311d",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/immersive_aircraft-neoforge-1.7.0%2B1.21.1.jar"
     },
     {
-      "file": "immersive_paintings-neoforge-1.21.1-0.8.1.jar",
-      "baseName": "immersive_paintings-neoforge",
-      "size": 5549111,
-      "hash": "b78691b58d5cd69f03b1b7c6b54b35083c9bbded666fad3213a8661c2d6aba41",
-      "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/immersive_paintings-neoforge-1.21.1-0.8.1.jar"
+      "file": "immersive_paintings-neoforge-1.21.1-0.8.2.jar",
+      "baseName": "immersive_paintings",
+      "size": 5562421,
+      "hash": "e546b5c9dfe17d5ccb0d44dd6e62860ea990070d60b1c26111ffd47d09da676b",
+      "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/immersive_paintings-neoforge-1.21.1-0.8.2.jar"
     },
     {
       "file": "ImmersiveEngineering-1.21.1-12.4.2-194.jar",
@@ -475,14 +475,14 @@
     },
     {
       "file": "iris-neoforge-1.8.14-beta.1+mc1.21.1.jar",
-      "baseName": "iris-neoforge",
+      "baseName": "iris",
       "size": 2540723,
       "hash": "60d5f8bf52f25e9986440f4a4270a6bd986d9cff994510e1108ac1547063b314",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/iris-neoforge-1.8.14-beta.1%2Bmc1.21.1.jar"
     },
     {
       "file": "ironfurnaces-neoforge-1.21.1-4.3.2.jar",
-      "baseName": "ironfurnaces-neoforge",
+      "baseName": "ironfurnaces",
       "size": 576866,
       "hash": "97c0d7c323fda4aa852fdce69bf1250a40323bb9d34ef6c87790e07334d1c2de",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/ironfurnaces-neoforge-1.21.1-4.3.2.jar"
@@ -509,15 +509,15 @@
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/jei-1.21.1-neoforge-19.76.1.484.jar"
     },
     {
-      "file": "journeymap-neoforge-1.21.1-6.0.10.jar",
-      "baseName": "journeymap-neoforge",
-      "size": 4329146,
-      "hash": "9b10f1a98eedbe9d6720428c7bc4301ceafcb3cbc092ea4f14c3f6b5cc094b73",
-      "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/journeymap-neoforge-1.21.1-6.0.10.jar"
+      "file": "journeymap-neoforge-1.21.1-6.0.11.jar",
+      "baseName": "journeymap",
+      "size": 4343288,
+      "hash": "4dcafef3a117c7d6a2580e4f9e774241b6a6ba83ec814b1aac3a52130b669eb2",
+      "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/journeymap-neoforge-1.21.1-6.0.11.jar"
     },
     {
       "file": "justzoom_neoforge_3.1.0_MC_1.21.1.jar",
-      "baseName": "justzoom_neoforge",
+      "baseName": "justzoom",
       "size": 168109,
       "hash": "636885577b2ec47b10abeb62d0f35d5b2267c88ed5c43ed7ea9b3955858cb314",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/justzoom_neoforge_3.1.0_MC_1.21.1.jar"
@@ -531,7 +531,7 @@
     },
     {
       "file": "konkrete_neoforge_1.9.9_MC_1.21.jar",
-      "baseName": "konkrete_neoforge",
+      "baseName": "konkrete",
       "size": 618842,
       "hash": "791c5538751dd3015ef3a2ce92d98719e1a28a48ebbd817b78506771256654cd",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/konkrete_neoforge_1.9.9_MC_1.21.jar"
@@ -552,21 +552,21 @@
     },
     {
       "file": "krypton_fnp-neoforge-1.21.1-0.2.28.1-1.21.1.jar",
-      "baseName": "krypton_fnp-neoforge",
+      "baseName": "krypton_fnp",
       "size": 1015871,
       "hash": "05ebe849611daafe533fc57ed9b5156edfa9157ced04d38a7860b1e2075984b9",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/krypton_fnp-neoforge-1.21.1-0.2.28.1-1.21.1.jar"
     },
     {
       "file": "kubejs-create-neoforge-2101.3.1-build.18.jar",
-      "baseName": "kubejs-create-neoforge",
+      "baseName": "kubejs-create",
       "size": 38629,
       "hash": "9051fd08349850cb9b28845554246ef4f2c976892835a704ee27dcb7c8bfd7a1",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/kubejs-create-neoforge-2101.3.1-build.18.jar"
     },
     {
       "file": "kubejs-neoforge-2101.7.2-build.381.jar",
-      "baseName": "kubejs-neoforge",
+      "baseName": "kubejs",
       "size": 2295092,
       "hash": "07d8cb7ac1f7ef81f17ae00bfd84c92c18ac0398e83e64a27d91717969316bc0",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/kubejs-neoforge-2101.7.2-build.381.jar"
@@ -580,7 +580,7 @@
     },
     {
       "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
-      "baseName": "lithium-neoforge",
+      "baseName": "lithium",
       "size": 774220,
       "hash": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/lithium-neoforge-0.15.4%2Bmc1.21.1.jar"
@@ -593,11 +593,11 @@
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/man_of_many_planes-0.2.3%2B1.21.1-neoforge.jar"
     },
     {
-      "file": "MapFrontiers-1.21.1-neoforge-3.0.0-beta.13.jar",
+      "file": "MapFrontiers-1.21.1-neoforge-3.0.0-beta.14.jar",
       "baseName": "mapfrontiers",
-      "size": 1768388,
-      "hash": "c8e93c3507672ce761883202f2c9eca036f79913170aa5cb6b16123d97cdbec6",
-      "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/MapFrontiers-1.21.1-neoforge-3.0.0-beta.13.jar"
+      "size": 1853428,
+      "hash": "e306e8c58f524bf61e0d653bed159d88c18a96d45133c6751d00ad3cf30a8894",
+      "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/MapFrontiers-1.21.1-neoforge-3.0.0-beta.14.jar"
     },
     {
       "file": "mcw-bridges-3.1.2-mc1.21.1neoforge.jar",
@@ -678,14 +678,14 @@
     },
     {
       "file": "modernfix-neoforge-5.28.0+mc1.21.1.jar",
-      "baseName": "modernfix-neoforge",
+      "baseName": "modernfix",
       "size": 643128,
       "hash": "a2a6c96a5b56a1ab329a6dab1b1ae84eb73942df394201bb53f3904b061d153a",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/modernfix-neoforge-5.28.0%2Bmc1.21.1.jar"
     },
     {
       "file": "MouseTweaks-neoforge-mc1.21-2.26.1.jar",
-      "baseName": "mousetweaks-neoforge",
+      "baseName": "mousetweaks",
       "size": 73938,
       "hash": "68e6f4201c5de97b77929a7215c9552495696ca6a3bf3ae4eacc34e135f6cc8b",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/MouseTweaks-neoforge-mc1.21-2.26.1.jar"
@@ -713,7 +713,7 @@
     },
     {
       "file": "OreExcavation-NeoForge-1.21.1-1.16.43.jar",
-      "baseName": "oreexcavation-neoforge",
+      "baseName": "oreexcavation",
       "size": 267704,
       "hash": "bc34445e726f354e4f7c8d1f8981080d5ab95286eda8cb43719fc937c488789b",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/OreExcavation-NeoForge-1.21.1-1.16.43.jar"
@@ -733,11 +733,11 @@
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/powergrid-mc1.21.1-0.6.2.jar"
     },
     {
-      "file": "rechiseled-1.2.6-neoforge-mc1.21.jar",
+      "file": "rechiseled-1.3.0-neoforge-mc1.21.jar",
       "baseName": "rechiseled",
-      "size": 11526036,
-      "hash": "cd638bb122d7e1afce4f38b1c7da3af99be7b9f523869cfbc15e5347db5f8d9a",
-      "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/rechiseled-1.2.6-neoforge-mc1.21.jar"
+      "size": 13882705,
+      "hash": "ad6dad9b79680fd07765131f5e569422cde5b5dc2f6c30936e11defb3aa22768",
+      "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/rechiseled-1.3.0-neoforge-mc1.21.jar"
     },
     {
       "file": "redstonepen-1.21-neoforge-1.11.42.jar",
@@ -748,14 +748,14 @@
     },
     {
       "file": "refinedstorage-neoforge-2.0.9.jar",
-      "baseName": "refinedstorage-neoforge",
+      "baseName": "refinedstorage",
       "size": 4360871,
       "hash": "e9c758dddcdfa9c02a7370ca3f4f972a285a1e38ca434bd1fc15cb223ffa06ab",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/refinedstorage-neoforge-2.0.9.jar"
     },
     {
       "file": "refinedstorage-quartz-arsenal-neoforge-1.0.8.jar",
-      "baseName": "refinedstorage-quartz-arsenal-neoforge",
+      "baseName": "refinedstorage-quartz-arsenal",
       "size": 67115,
       "hash": "c6f00a8dc5707726a6252aa57690d2b8d90fb350dd7f92817276efc16e8af186",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/refinedstorage-quartz-arsenal-neoforge-1.0.8.jar"
@@ -783,28 +783,28 @@
     },
     {
       "file": "sable-neoforge-1.21.1-2.0.6.jar",
-      "baseName": "sable-neoforge",
+      "baseName": "sable",
       "size": 12986135,
       "hash": "9c199157843bf953a47dff625fc5bb41c01a90538d35ad18e6996bbcb8a617c2",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/sable-neoforge-1.21.1-2.0.6.jar"
     },
     {
       "file": "Saros-Road-Blocks-NeoForge-1.21.1-5.9.9.jar",
-      "baseName": "saros-road-blocks-neoforge",
+      "baseName": "saros-road-blocks",
       "size": 1776306,
       "hash": "8d84c794a2797b3dd435dad410b7fe9d3855443ec0c120875c12f428f69c3eb5",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/Saros-Road-Blocks-NeoForge-1.21.1-5.9.9.jar"
     },
     {
       "file": "Saros-Road-Signs-NeoForge-1.21.1-4.14.12.jar",
-      "baseName": "saros-road-signs-neoforge",
+      "baseName": "saros-road-signs",
       "size": 2861837,
       "hash": "0b2b0a15af42f361e71de3d9e823bb5b66f7d167e7b273eec21b4f78a1d92a70",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/Saros-Road-Signs-NeoForge-1.21.1-4.14.12.jar"
     },
     {
       "file": "Searchables-neoforge-1.21.1-1.0.2.jar",
-      "baseName": "searchables-neoforge",
+      "baseName": "searchables",
       "size": 77326,
       "hash": "ca193f0c69033d8f709f9e073a7c1ef4ea46714e5c2f94eb23ace12781c6aa68",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/Searchables-neoforge-1.21.1-1.0.2.jar"
@@ -818,7 +818,7 @@
     },
     {
       "file": "sodium-neoforge-0.8.13+mc1.21.1.jar",
-      "baseName": "sodium-neoforge",
+      "baseName": "sodium",
       "size": 1292934,
       "hash": "575d187b15328d7bddd8a9b1bee64333c22c14735f5780ec49eac0cd5503c08d",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/sodium-neoforge-0.8.13%2Bmc1.21.1.jar"
@@ -846,7 +846,7 @@
     },
     {
       "file": "StorageDrawers-neoforge-1.21.1-13.11.4.jar",
-      "baseName": "storagedrawers-neoforge",
+      "baseName": "storagedrawers",
       "size": 1131420,
       "hash": "7d768aaaecbd0228c57d3a3c1fcee0c04469a42ea218925f93763ed33afe566c",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/StorageDrawers-neoforge-1.21.1-13.11.4.jar"
@@ -860,21 +860,21 @@
     },
     {
       "file": "supermartijn642configlib-1.1.8-neoforge-mc1.21.jar",
-      "baseName": "supermartijn",
+      "baseName": "supermartijn642configlib",
       "size": 207514,
       "hash": "d2ba7b839a2268e4e223457e813d11aa2476c3bf708a7bba691d8fc851778a4b",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/supermartijn642configlib-1.1.8-neoforge-mc1.21.jar"
     },
     {
       "file": "supermartijn642corelib-1.1.26b-neoforge-mc1.21.jar",
-      "baseName": "supermartijn",
+      "baseName": "supermartijn642corelib",
       "size": 593501,
       "hash": "3d3edbae6ccef1272a09bfe3d05c10afc4841ab74ab3455cc3a2ef60c8608c54",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/supermartijn642corelib-1.1.26b-neoforge-mc1.21.jar"
     },
     {
       "file": "tacz-neoforge-1.21.1-1.2.0-hotfix2.jar",
-      "baseName": "tacz-neoforge",
+      "baseName": "tacz",
       "size": 68563537,
       "hash": "b7e1ce718ae38d62fa20d50708038265128350c1f9b363c21ca084613c8d6ce1",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/tacz-neoforge-1.21.1-1.2.0-hotfix2.jar"
@@ -887,15 +887,15 @@
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/titanium-1.21-4.0.57.jar"
     },
     {
-      "file": "travelersbackpack-neoforge-1.21.1-10.1.42.jar",
-      "baseName": "travelersbackpack-neoforge",
-      "size": 1494015,
-      "hash": "33aaf272a8227b42d32d7ff8cceaf96cef1ea74381507f3ff484a8276d66c299",
-      "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/travelersbackpack-neoforge-1.21.1-10.1.42.jar"
+      "file": "travelersbackpack-neoforge-1.21.1-10.1.43.jar",
+      "baseName": "travelersbackpack",
+      "size": 1496493,
+      "hash": "afe454cfa52c9983209008df1d8e6bc04206ad5f29407ff15c9bcdfefae04cc2",
+      "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/travelersbackpack-neoforge-1.21.1-10.1.43.jar"
     },
     {
       "file": "TwerkCropGrowth-neoforge-1.21.1-3.0.0.jar",
-      "baseName": "twerkcropgrowth-neoforge",
+      "baseName": "twerkcropgrowth",
       "size": 20554,
       "hash": "93633a6c94aa8995eed9fda564fc5ee47f2aafa106eb95b89d31b71eeb3066ef",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/TwerkCropGrowth-neoforge-1.21.1-3.0.0.jar"
@@ -916,7 +916,7 @@
     },
     {
       "file": "voicechat-neoforge-1.21.1-2.6.27.jar",
-      "baseName": "voicechat-neoforge",
+      "baseName": "voicechat",
       "size": 4936802,
       "hash": "ca517aa9062b916a446a5424c643176ca845b95add682aca980efe298b2b44df",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/voicechat-neoforge-1.21.1-2.6.27.jar"
