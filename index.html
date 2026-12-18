@@ -466,25 +466,140 @@
     }
     .state-prev .dl-icon-btn:hover { background: #ea580c; color: #fff; border-color: #ea580c; }
 
-    /* سجل التغييرات */
+    /* سجل التغييرات: خط زمني منقّط (Dashed) وقابل للطي */
+    .changelog-timeline {
+      position: relative;
+      padding-right: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .changelog-timeline::before {
+      content: '';
+      position: absolute;
+      right: 9px;
+      top: 18px;
+      bottom: 18px;
+      border-right: 2px dashed #cbd5e1;
+    }
+
     .release-block {
-      border: 1px solid var(--border);
+      position: relative;
+      border: 1px dashed #cbd5e1;
       background: #fff;
       border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 12px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .release-block:hover,
+    .release-block[open] {
+      border-color: var(--primary-hover);
+      box-shadow: 0 6px 18px rgba(40, 110, 224, 0.06);
+    }
+
+    /* النقطة المربوطة بالخط المنقّط */
+    .release-block::before {
+      content: '';
+      position: absolute;
+      right: -25px;
+      top: 22px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid #94a3b8;
+      z-index: 1;
+      transition: border-color 0.18s, background 0.18s;
+    }
+
+    .release-block.is-latest::before,
+    .release-block[open]::before {
+      border-color: var(--primary);
+      background: var(--primary);
+      box-shadow: 0 0 0 4px rgba(40, 110, 224, 0.15);
+    }
+
+    /* وصلة أفقية صغيرة بين النقطة والبطاقة */
+    .release-block::after {
+      content: '';
+      position: absolute;
+      right: -13px;
+      top: 27px;
+      width: 13px;
+      border-top: 2px dashed #cbd5e1;
     }
 
     .release-header {
+      list-style: none;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px 16px;
+      cursor: pointer;
+      user-select: none;
     }
 
-    .tag-group { margin-top: 10px; }
+    .release-header::-webkit-details-marker {
+      display: none;
+    }
+
+    .release-header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .release-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .release-date {
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 500;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .mini-counts {
+      display: inline-flex;
+      gap: 6px;
+      direction: ltr;
+    }
+
+    .mini-count {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .mini-add { background: var(--green-bg); color: var(--green); }
+    .mini-upd { background: var(--blue-bg); color: var(--blue); }
+    .mini-rem { background: var(--red-bg); color: var(--red); }
+
+    .expand-icon {
+      color: var(--muted);
+      transition: transform 0.22s ease;
+    }
+
+    .release-block[open] .expand-icon {
+      transform: rotate(180deg);
+      color: var(--primary);
+    }
+
+    .release-body {
+      padding: 4px 16px 16px;
+      border-top: 1px dashed #e2e8f0;
+    }
+
+    .tag-group { margin-top: 12px; }
     .tag-title {
       display: inline-flex;
       align-items: center;
@@ -584,13 +699,18 @@
     }
 
     function formatDate(iso) {
-      return new Date(iso).toLocaleDateString('ar-SY', {
-        year: 'numeric',
-        month: 'short',
-        day: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit'
-      });
+      const d = new Date(iso);
+      const dd = String(d.getDate()).padStart(2, '0');
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const yyyy = d.getFullYear();
+
+      let hours = d.getHours();
+      const minutes = String(d.getMinutes()).padStart(2, '0');
+      const ampm = hours >= 12 ? 'PM' : 'AM';
+      hours = hours % 12 || 12;
+      const hh = String(hours).padStart(2, '0');
+
+      return `${dd}/${mm}/${yyyy} - ${hh}:${minutes} ${ampm}`;
     }
 
     function parseModFilename(filename) {
@@ -746,44 +866,64 @@
         return;
       }
 
-      container.innerHTML = entries.map(e => `
-        <div class="release-block">
-          <div class="release-header">
-            <span class="version-badge">v${e.version}</span>
-            <span style="color: var(--muted); font-size: 0.85rem;">${formatDate(e.date)}</span>
-          </div>
+      container.innerHTML = `<div class="changelog-timeline">` + entries.map((e, idx) => {
+        const addedCount = e.added?.length || 0;
+        const updatedCount = e.updated?.length || 0;
+        const removedCount = e.removed?.length || 0;
 
-          ${e.added?.length ? `
-            <div class="tag-group">
-              <div class="tag-title tag-added">
-                <span class="material-symbols-rounded" style="font-size:16px">add_circle</span>
-                مضاف (${e.added.length})
-              </div>
-              <ul class="change-list">${e.added.map(f => `<li>+ ${f}</li>`).join('')}</ul>
-            </div>
-          ` : ''}
+        const countsHtml = [
+          addedCount ? `<span class="mini-count mini-add">+${addedCount}</span>` : '',
+          updatedCount ? `<span class="mini-count mini-upd">~${updatedCount}</span>` : '',
+          removedCount ? `<span class="mini-count mini-rem">-${removedCount}</span>` : ''
+        ].filter(Boolean).join('');
 
-          ${e.updated?.length ? `
-            <div class="tag-group">
-              <div class="tag-title tag-updated">
-                <span class="material-symbols-rounded" style="font-size:16px">sync</span>
-                محدّث (${e.updated.length})
+        return `
+          <details class="release-block ${idx === 0 ? 'is-latest' : ''}">
+            <summary class="release-header">
+              <div class="release-header-right">
+                <span class="version-badge">v${e.version}</span>
+                ${countsHtml ? `<div class="mini-counts">${countsHtml}</div>` : ''}
               </div>
-              <ul class="change-list">${e.updated.map(u => `<li>~ ${u.from}  →  ${u.to}</li>`).join('')}</ul>
-            </div>
-          ` : ''}
+              <div class="release-header-left">
+                <span class="release-date">${formatDate(e.date)}</span>
+                <span class="material-symbols-rounded expand-icon">expand_more</span>
+              </div>
+            </summary>
 
-          ${e.removed?.length ? `
-            <div class="tag-group">
-              <div class="tag-title tag-removed">
-                <span class="material-symbols-rounded" style="font-size:16px">delete</span>
-                محذوف (${e.removed.length})
-              </div>
-              <ul class="change-list">${e.removed.map(f => `<li>- ${f}</li>`).join('')}</ul>
+            <div class="release-body">
+              ${addedCount ? `
+                <div class="tag-group">
+                  <div class="tag-title tag-added">
+                    <span class="material-symbols-rounded" style="font-size:16px">add_circle</span>
+                    مضاف (${addedCount})
+                  </div>
+                  <ul class="change-list">${e.added.map(f => `<li>+ ${f}</li>`).join('')}</ul>
+                </div>
+              ` : ''}
+
+              ${updatedCount ? `
+                <div class="tag-group">
+                  <div class="tag-title tag-updated">
+                    <span class="material-symbols-rounded" style="font-size:16px">sync</span>
+                    محدّث (${updatedCount})
+                  </div>
+                  <ul class="change-list">${e.updated.map(u => `<li>~ ${u.from}  →  ${u.to}</li>`).join('')}</ul>
+                </div>
+              ` : ''}
+
+              ${removedCount ? `
+                <div class="tag-group">
+                  <div class="tag-title tag-removed">
+                    <span class="material-symbols-rounded" style="font-size:16px">delete</span>
+                    محذوف (${removedCount})
+                  </div>
+                  <ul class="change-list">${e.removed.map(f => `<li>- ${f}</li>`).join('')}</ul>
+                </div>
+              ` : ''}
             </div>
-          ` : ''}
-        </div>
-      `).join('');
+          </details>
+        `;
+      }).join('') + `</div>`;
     }
 
     async function load() {
@@ -815,7 +955,7 @@
 
       document.getElementById('currentVersion').textContent = 'v' + modsData.version;
       const totalSize = allMods.reduce((sum, m) => sum + m.size, 0);
-      document.getElementById('stats').textContent = `${allMods.length} مود • الحجم الكلي ${formatSize(totalSize)} • آخر تحديث ${formatDate(modsData.updatedAt)}`;
+      document.getElementById('stats').innerHTML = `${allMods.length} مود • الحجم الكلي ${formatSize(totalSize)} • آخر تحديث <span dir="ltr" style="display:inline-block;">${formatDate(modsData.updatedAt)}</span>`;
 
       renderMods();
       renderChangelog(logData);
