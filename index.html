@@ -11,16 +11,25 @@
   <style>
     :root {
       --bg: #f4f7fc;
-      --surface: rgba(255, 255, 255, 0.85);
+      --surface: rgba(255, 255, 255, 0.9);
       --border: #e2e8f0;
       --primary: #286ee0;
       --primary-hover: #4a8df8;
       --text: #0f172a;
       --muted: #64748b;
-      --green: #16a34a;
+
+      --green: #15803d;
       --green-bg: #dcfce7;
-      --amber: #d97706;
-      --amber-bg: #fef3c7;
+      --green-border: #86efac;
+
+      --blue: #1d4ed8;
+      --blue-bg: #dbeafe;
+      --blue-border: #93c5fd;
+
+      --orange: #c2410c;
+      --orange-bg: #ffedd5;
+      --orange-border: #fdba74;
+
       --red: #dc2626;
       --red-bg: #fee2e2;
     }
@@ -31,28 +40,28 @@
       background: linear-gradient(135deg, #eef4ff 0%, #f8fafc 100%);
       color: var(--text);
       min-height: 100vh;
-      padding: 24px 16px 60px;
+      padding: 20px 14px 60px;
     }
 
-    .container { max-width: 980px; margin: 0 auto; }
+    .container { max-width: 1020px; margin: 0 auto; }
 
     header {
       background: var(--surface);
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
+      border-radius: 16px;
+      padding: 20px 22px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
-      margin-bottom: 20px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+      gap: 14px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
     }
 
-    .title-group h1 { font-size: 1.5rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
-    .title-group p { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+    .title-group h1 { font-size: 1.45rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+    .title-group p { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
 
     .version-badge {
       background: #e0ecff;
@@ -67,16 +76,17 @@
     .tabs {
       display: flex;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .tab-btn {
       border: 1px solid var(--border);
       background: #fff;
       color: var(--muted);
-      padding: 10px 18px;
-      border-radius: 12px;
+      padding: 9px 18px;
+      border-radius: 10px;
       font-weight: 600;
+      font-size: 0.92rem;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -94,14 +104,14 @@
       background: var(--surface);
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
     }
 
     .search-box {
       position: relative;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
     .search-box .material-symbols-rounded {
@@ -114,63 +124,215 @@
 
     .search-box input {
       width: 100%;
-      padding: 12px 44px 12px 16px;
+      padding: 11px 44px 11px 14px;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      font-size: 0.95rem;
+      border-radius: 10px;
+      font-size: 0.93rem;
       outline: none;
       background: #fff;
     }
 
     .search-box input:focus { border-color: var(--primary); }
 
-    .mod-list { display: grid; gap: 10px; }
-
-    .mod-item {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
+    .controls-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
-    .mod-name { font-weight: 600; font-size: 0.95rem; direction: ltr; text-align: left; word-break: break-all; }
-    .mod-meta { color: var(--muted); font-size: 0.82rem; margin-top: 2px; }
-
-    .dl-btn {
-      background: var(--primary);
-      color: #fff;
-      text-decoration: none;
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 0.88rem;
+    .filter-chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.83rem;
       font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: background 0.2s;
+      cursor: pointer;
+      transition: all 0.15s;
     }
 
-    .dl-btn:hover { background: var(--primary-hover); }
+    .filter-chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
 
+    .legend {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+    .dot-green { background: #22c55e; }
+    .dot-blue { background: #3b82f6; }
+    .dot-orange { background: #f97316; }
+
+    /* قائمة المستطيلات المتراصة */
+    .mod-list {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .mod-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+      transition: filter 0.15s;
+    }
+
+    .mod-row:last-child { border-bottom: none; }
+    .mod-row:hover { filter: brightness(0.98); }
+
+    /* ألوان المستطيل كامل حسب الحالة */
+    .mod-row.state-added {
+      background: var(--green-bg);
+      border-bottom-color: var(--green-border);
+      box-shadow: inset 4px 0 0 #16a34a;
+    }
+
+    .mod-row.state-updated {
+      background: var(--blue-bg);
+      border-bottom-color: var(--blue-border);
+      box-shadow: inset 4px 0 0 #2563eb;
+    }
+
+    .mod-row.state-prev {
+      background: var(--orange-bg);
+      border-bottom-color: var(--orange-border);
+      box-shadow: inset 4px 0 0 #ea580c;
+    }
+
+    .mod-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .mod-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mod-name {
+      font-weight: 600;
+      font-size: 0.92rem;
+      direction: ltr;
+      text-align: left;
+      word-break: break-all;
+      color: var(--text);
+    }
+
+    .mod-meta {
+      font-size: 0.78rem;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .old-ref {
+      direction: ltr;
+      text-align: left;
+      opacity: 0.85;
+    }
+
+    .status-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .tag-new { background: #16a34a; color: #fff; }
+    .tag-upd { background: #2563eb; color: #fff; }
+    .tag-prv { background: #ea580c; color: #fff; }
+
+    /* مربع أيقونة التحميل */
+    .dl-icon-btn {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      border-radius: 9px;
+      background: #eef4ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .dl-icon-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .state-added .dl-icon-btn {
+      background: #bbf7d0;
+      color: var(--green);
+      border-color: var(--green-border);
+    }
+    .state-added .dl-icon-btn:hover { background: #16a34a; color: #fff; border-color: #16a34a; }
+
+    .state-updated .dl-icon-btn {
+      background: #bfdbfe;
+      color: var(--blue);
+      border-color: var(--blue-border);
+    }
+    .state-updated .dl-icon-btn:hover { background: #2563eb; color: #fff; border-color: #2563eb; }
+
+    .state-prev .dl-icon-btn {
+      background: #fed7aa;
+      color: var(--orange);
+      border-color: var(--orange-border);
+    }
+    .state-prev .dl-icon-btn:hover { background: #ea580c; color: #fff; border-color: #ea580c; }
+
+    /* سجل التغييرات */
     .release-block {
       border: 1px solid var(--border);
       background: #fff;
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 14px;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
     }
 
     .release-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
-      padding-bottom: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
     }
 
@@ -179,19 +341,19 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 10px;
+      padding: 3px 10px;
       border-radius: 8px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .tag-added { background: var(--green-bg); color: var(--green); }
-    .tag-updated { background: var(--amber-bg); color: var(--amber); }
+    .tag-updated { background: var(--blue-bg); color: var(--blue); }
     .tag-removed { background: var(--red-bg); color: var(--red); }
 
-    .change-list { list-style: none; display: grid; gap: 6px; padding-right: 4px; }
-    .change-list li { font-size: 0.88rem; direction: ltr; text-align: left; color: #334155; word-break: break-all; }
+    .change-list { list-style: none; display: grid; gap: 5px; padding-right: 4px; }
+    .change-list li { font-size: 0.86rem; direction: ltr; text-align: left; color: #334155; word-break: break-all; }
 
     .hidden { display: none; }
     .empty { text-align: center; color: var(--muted); padding: 30px 10px; }
@@ -212,7 +374,7 @@
 
     <div class="tabs">
       <button class="tab-btn active" onclick="switchTab('mods', this)">
-        <span class="material-symbols-rounded">folder_zip</span>
+        <span class="material-symbols-rounded">list</span>
         المودات الحالية
       </button>
       <button class="tab-btn" onclick="switchTab('changelog', this)">
@@ -226,6 +388,20 @@
         <span class="material-symbols-rounded">search</span>
         <input type="text" id="searchInput" placeholder="ابحث عن اسم المود..." oninput="renderMods()" />
       </div>
+
+      <div class="controls-bar">
+        <div class="filter-row">
+          <button class="filter-chip active" onclick="setFilter('all', this)">الكل</button>
+          <button class="filter-chip" onclick="setFilter('latest', this)">آخر تحديث فقط</button>
+          <button class="filter-chip" onclick="setFilter('prev', this)">التحديث السابق</button>
+        </div>
+        <div class="legend">
+          <span class="legend-item"><span class="dot dot-green"></span>جديد</span>
+          <span class="legend-item"><span class="dot dot-blue"></span>محدّث</span>
+          <span class="legend-item"><span class="dot dot-orange"></span>كان بآخر تحديث سابق</span>
+        </div>
+      </div>
+
       <div id="modList" class="mod-list"></div>
     </div>
 
@@ -236,6 +412,12 @@
 
   <script>
     let allMods = [];
+    let latestAdded = new Set();
+    let latestUpdated = new Map(); // الجديد -> القديم
+    let prevChanged = new Set();
+    let prevVersion = '';
+    let latestVersion = '';
+    let currentFilter = 'all';
 
     function formatSize(bytes) {
       if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
@@ -253,28 +435,81 @@
       document.getElementById('tab-changelog').classList.toggle('hidden', tab !== 'changelog');
     }
 
+    function setFilter(mode, btn) {
+      currentFilter = mode;
+      document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderMods();
+    }
+
+    function getModState(mod) {
+      if (latestAdded.has(mod.file)) return 'added';
+      if (latestUpdated.has(mod.file)) return 'updated';
+      if (prevChanged.has(mod.file)) return 'prev';
+      return 'normal';
+    }
+
     function renderMods() {
       const q = document.getElementById('searchInput').value.toLowerCase().trim();
-      const filtered = allMods.filter(m => m.file.toLowerCase().includes(q));
-      const container = document.getElementById('modList');
+      let filtered = allMods.filter(m => m.file.toLowerCase().includes(q));
 
+      if (currentFilter === 'latest') {
+        filtered = filtered.filter(m => {
+          const s = getModState(m);
+          return s === 'added' || s === 'updated';
+        });
+      } else if (currentFilter === 'prev') {
+        filtered = filtered.filter(m => getModState(m) === 'prev');
+      }
+
+      // ترتيب: الجديد (أخضر) ← المحدّث (أزرق) ← التحديث السابق (أورنجي) ← العادي (أبيض)
+      const order = { added: 0, updated: 1, prev: 2, normal: 3 };
+      filtered.sort((a, b) => {
+        const diff = order[getModState(a)] - order[getModState(b)];
+        if (diff !== 0) return diff;
+        return a.file.localeCompare(b.file);
+      });
+
+      const container = document.getElementById('modList');
       if (!filtered.length) {
-        container.innerHTML = '<div class="empty">ما في مودات مطابقة للبحث.</div>';
+        container.innerHTML = '<div class="empty">ما في مودات مطابقة.</div>';
         return;
       }
 
-      container.innerHTML = filtered.map(m => `
-        <div class="mod-item">
-          <div>
-            <div class="mod-name">${m.file}</div>
-            <div class="mod-meta">${formatSize(m.size)}</div>
+      container.innerHTML = filtered.map(m => {
+        const state = getModState(m);
+        const rowClass = state === 'normal' ? '' : `state-${state}`;
+
+        let tagHtml = '';
+        let extraMeta = '';
+
+        if (state === 'added') {
+          tagHtml = `<span class="status-tag tag-new">جديد • v${latestVersion}</span>`;
+        } else if (state === 'updated') {
+          tagHtml = `<span class="status-tag tag-upd">محدّث • v${latestVersion}</span>`;
+          extraMeta = `<span class="old-ref">القديم: ${latestUpdated.get(m.file)}</span>`;
+        } else if (state === 'prev') {
+          tagHtml = `<span class="status-tag tag-prv">آخر تحديث سابق • v${prevVersion}</span>`;
+        }
+
+        return `
+          <div class="mod-row ${rowClass}">
+            <div class="mod-info">
+              <div class="mod-top">
+                <span class="mod-name">${m.file}</span>
+                ${tagHtml}
+              </div>
+              <div class="mod-meta">
+                <span>${formatSize(m.size)}</span>
+                ${extraMeta}
+              </div>
+            </div>
+            <a class="dl-icon-btn" href="${m.url}" target="_blank" rel="noopener" title="تحميل ${m.file}" aria-label="تحميل ${m.file}">
+              <span class="material-symbols-rounded" style="font-size:20px">download</span>
+            </a>
           </div>
-          <a class="dl-btn" href="${m.url}" target="_blank" rel="noopener">
-            <span class="material-symbols-rounded" style="font-size:18px">download</span>
-            تحميل
-          </a>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     function renderChangelog(entries) {
@@ -305,7 +540,7 @@
             <div class="tag-group">
               <div class="tag-title tag-updated">
                 <span class="material-symbols-rounded" style="font-size:16px">sync</span>
-                معدّل (${e.updated.length})
+                محدّث (${e.updated.length})
               </div>
               <ul class="change-list">${e.updated.map(u => `<li>~ ${u.from}  →  ${u.to}</li>`).join('')}</ul>
             </div>
@@ -333,6 +568,30 @@
       const logData = await logRes.json();
 
       allMods = modsData.mods || [];
+      latestVersion = modsData.version;
+
+      // تجاهل أول سجل رفع أساسي (تبع المودات المرفوعة أول مرة) عشان يضلوا باللون العادي
+      const isOnlyBaseline = logData.length === 1;
+      if (logData.length >= 2) {
+        const latest = logData[0];
+        latestVersion = latest.version;
+        latestAdded = new Set(latest.added || []);
+        latestUpdated = new Map((latest.updated || []).map(u => [u.to, u.from]));
+
+        // الإصدار السابق يتفعّل فقط إذا ما كان هو نفسه أول رفع أساسي
+        if (logData.length >= 3) {
+          const prev = logData[1];
+          prevVersion = prev.version;
+          prevChanged = new Set([
+            ...(prev.added || []),
+            ...(prev.updated || []).map(u => u.to)
+          ]);
+        }
+      } else if (!isOnlyBaseline && logData.length === 1) {
+        // احتياطي لو كان فاضي
+        latestAdded = new Set();
+      }
+
       document.getElementById('currentVersion').textContent = 'v' + modsData.version;
       const totalSize = allMods.reduce((sum, m) => sum + m.size, 0);
       document.getElementById('stats').textContent = `${allMods.length} مود • الحجم الكلي ${formatSize(totalSize)} • آخر تحديث ${formatDate(modsData.updatedAt)}`;
