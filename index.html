@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مودات السيرفر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7fc;
+      --surface: rgba(255, 255, 255, 0.85);
+      --border: #e2e8f0;
+      --primary: #286ee0;
+      --primary-hover: #4a8df8;
+      --text: #0f172a;
+      --muted: #64748b;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --amber: #d97706;
+      --amber-bg: #fef3c7;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'IBM Plex Sans Arabic', sans-serif; }
+
+    body {
+      background: linear-gradient(135deg, #eef4ff 0%, #f8fafc 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 60px;
+    }
+
+    .container { max-width: 980px; margin: 0 auto; }
+
+    header {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    }
+
+    .title-group h1 { font-size: 1.5rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+    .title-group p { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+
+    .version-badge {
+      background: #e0ecff;
+      color: var(--primary);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      direction: ltr;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    }
+
+    .search-box {
+      position: relative;
+      margin-bottom: 16px;
+    }
+
+    .search-box .material-symbols-rounded {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 44px 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.95rem;
+      outline: none;
+      background: #fff;
+    }
+
+    .search-box input:focus { border-color: var(--primary); }
+
+    .mod-list { display: grid; gap: 10px; }
+
+    .mod-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mod-name { font-weight: 600; font-size: 0.95rem; direction: ltr; text-align: left; word-break: break-all; }
+    .mod-meta { color: var(--muted); font-size: 0.82rem; margin-top: 2px; }
+
+    .dl-btn {
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s;
+    }
+
+    .dl-btn:hover { background: var(--primary-hover); }
+
+    .release-block {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .release-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tag-group { margin-top: 10px; }
+    .tag-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .tag-added { background: var(--green-bg); color: var(--green); }
+    .tag-updated { background: var(--amber-bg); color: var(--amber); }
+    .tag-removed { background: var(--red-bg); color: var(--red); }
+
+    .change-list { list-style: none; display: grid; gap: 6px; padding-right: 4px; }
+    .change-list li { font-size: 0.88rem; direction: ltr; text-align: left; color: #334155; word-break: break-all; }
+
+    .hidden { display: none; }
+    .empty { text-align: center; color: var(--muted); padding: 30px 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-group">
+        <h1>
+          <span class="material-symbols-rounded" style="color: var(--primary)">deployed_code</span>
+          مودات السيرفر
+        </h1>
+        <p id="stats">جاري تحميل البيانات...</p>
+      </div>
+      <div class="version-badge" id="currentVersion">v1.5.0</div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('mods', this)">
+        <span class="material-symbols-rounded">folder_zip</span>
+        المودات الحالية
+      </button>
+      <button class="tab-btn" onclick="switchTab('changelog', this)">
+        <span class="material-symbols-rounded">history</span>
+        سجل التغييرات
+      </button>
+    </div>
+
+    <div id="tab-mods" class="card">
+      <div class="search-box">
+        <span class="material-symbols-rounded">search</span>
+        <input type="text" id="searchInput" placeholder="ابحث عن اسم المود..." oninput="renderMods()" />
+      </div>
+      <div id="modList" class="mod-list"></div>
+    </div>
+
+    <div id="tab-changelog" class="card hidden">
+      <div id="changelogList"></div>
+    </div>
+  </div>
+
+  <script>
+    let allMods = [];
+
+    function formatSize(bytes) {
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+    }
+
+    function formatDate(iso) {
+      return new Date(iso).toLocaleDateString('ar-SY', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+    }
+
+    function switchTab(tab, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-mods').classList.toggle('hidden', tab !== 'mods');
+      document.getElementById('tab-changelog').classList.toggle('hidden', tab !== 'changelog');
+    }
+
+    function renderMods() {
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      const filtered = allMods.filter(m => m.file.toLowerCase().includes(q));
+      const container = document.getElementById('modList');
+
+      if (!filtered.length) {
+        container.innerHTML = '<div class="empty">ما في مودات مطابقة للبحث.</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(m => `
+        <div class="mod-item">
+          <div>
+            <div class="mod-name">${m.file}</div>
+            <div class="mod-meta">${formatSize(m.size)}</div>
+          </div>
+          <a class="dl-btn" href="${m.url}" target="_blank" rel="noopener">
+            <span class="material-symbols-rounded" style="font-size:18px">download</span>
+            تحميل
+          </a>
+        </div>
+      `).join('');
+    }
+
+    function renderChangelog(entries) {
+      const container = document.getElementById('changelogList');
+      if (!entries.length) {
+        container.innerHTML = '<div class="empty">لا يوجد تغييرات مسجلة بعد.</div>';
+        return;
+      }
+
+      container.innerHTML = entries.map(e => `
+        <div class="release-block">
+          <div class="release-header">
+            <span class="version-badge">v${e.version}</span>
+            <span style="color: var(--muted); font-size: 0.85rem;">${formatDate(e.date)}</span>
+          </div>
+
+          ${e.added?.length ? `
+            <div class="tag-group">
+              <div class="tag-title tag-added">
+                <span class="material-symbols-rounded" style="font-size:16px">add_circle</span>
+                مضاف (${e.added.length})
+              </div>
+              <ul class="change-list">${e.added.map(f => `<li>+ ${f}</li>`).join('')}</ul>
+            </div>
+          ` : ''}
+
+          ${e.updated?.length ? `
+            <div class="tag-group">
+              <div class="tag-title tag-updated">
+                <span class="material-symbols-rounded" style="font-size:16px">sync</span>
+                معدّل (${e.updated.length})
+              </div>
+              <ul class="change-list">${e.updated.map(u => `<li>~ ${u.from}  →  ${u.to}</li>`).join('')}</ul>
+            </div>
+          ` : ''}
+
+          ${e.removed?.length ? `
+            <div class="tag-group">
+              <div class="tag-title tag-removed">
+                <span class="material-symbols-rounded" style="font-size:16px">delete</span>
+                محذوف (${e.removed.length})
+              </div>
+              <ul class="change-list">${e.removed.map(f => `<li>- ${f}</li>`).join('')}</ul>
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+    }
+
+    async function load() {
+      const [modsRes, logRes] = await Promise.all([
+        fetch('mods.json?t=' + Date.now()),
+        fetch('changelog.json?t=' + Date.now())
+      ]);
+      const modsData = await modsRes.json();
+      const logData = await logRes.json();
+
+      allMods = modsData.mods || [];
+      document.getElementById('currentVersion').textContent = 'v' + modsData.version;
+      const totalSize = allMods.reduce((sum, m) => sum + m.size, 0);
+      document.getElementById('stats').textContent = `${allMods.length} مود • الحجم الكلي ${formatSize(totalSize)} • آخر تحديث ${formatDate(modsData.updatedAt)}`;
+
+      renderMods();
+      renderChangelog(logData);
+    }
+
+    load().catch(() => {
+      document.getElementById('stats').textContent = 'بانتظار أول عملية رفع عبر update.bat';
+    });
+  </script>
+</body>
+</html>
