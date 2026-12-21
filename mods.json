@@ -1,6 +1,6 @@
 {
-  "version": "1.5.1",
-  "updatedAt": "2026-12-18T08:38:19.684Z",
+  "version": "1.5.2",
+  "updatedAt": "2026-12-21T18:45:53.424Z",
   "repo": "majedrora9/mc-mods",
   "releaseTag": "mods-latest",
   "mods": [
@@ -920,6 +920,13 @@
       "size": 4936802,
       "hash": "ca517aa9062b916a446a5424c643176ca845b95add682aca980efe298b2b44df",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/voicechat-neoforge-1.21.1-2.6.27.jar"
+    },
+    {
+      "file": "war_mod-1.0.0-neoforge-1.21.1.jar",
+      "baseName": "war_mod",
+      "size": 12079058,
+      "hash": "861ee8e900615f4ef5e2e3450043983a5fccc2ce327962d7139114506fcdc680",
+      "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/war_mod-1.0.0-neoforge-1.21.1.jar"
     },
     {
       "file": "warfare_wings-1.1.4-1.21.1-neoforge.jar",
