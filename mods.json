@@ -1,6 +1,6 @@
 {
-  "version": "1.5.2",
-  "updatedAt": "2026-12-21T18:45:53.424Z",
+  "version": "1.6.0",
+  "updatedAt": "2026-12-22T21:01:22.509Z",
   "repo": "majedrora9/mc-mods",
   "releaseTag": "mods-latest",
   "mods": [
@@ -52,6 +52,13 @@
       "size": 1331432,
       "hash": "222d5d46d2bce2053def8af0859f9c5fe030a2c58d3fbaf6bd28af5442f12f05",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/automobility-0.5.0.h%2B1.21.1-neoforge.jar"
+    },
+    {
+      "file": "AvaritiaNeo-1.21-1.3.1.jar",
+      "baseName": "avaritianeo",
+      "size": 1017768,
+      "hash": "4cd1dd5b6b366218c7d7880a826c20875acba62db15555c7f6654086c34c4a93",
+      "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/AvaritiaNeo-1.21-1.3.1.jar"
     },
     {
       "file": "balm-neoforge-1.21.1-21.0.67.jar",
@@ -115,6 +122,13 @@
       "size": 1163890,
       "hash": "65e722e0d98431a07c45f8bdd8d529a217cc8c175fde1740248bd5c1b4f3c0d4",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/cloth-config-15.0.140-neoforge.jar"
+    },
+    {
+      "file": "cobblegengalore-1.21.1-0.2.9.jar",
+      "baseName": "cobblegengalore",
+      "size": 88880,
+      "hash": "06f2969117c1b79c3114f3cc695f736e78ccab54dc5f8ce81cd585283da42ba2",
+      "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/cobblegengalore-1.21.1-0.2.9.jar"
     },
     {
       "file": "CodeChickenLib-1.21.1-4.6.1.529.jar",
@@ -264,6 +278,13 @@
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/display_case-neoforge-1.21.1-1.2.jar"
     },
     {
+      "file": "dynamiducts-1.21.1-NeoForge-1.1.1.jar",
+      "baseName": "dynamiducts",
+      "size": 815566,
+      "hash": "97ce3db0d7c273888e40b567279adb324b1b72271c38acd9487794f307ac36b0",
+      "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/dynamiducts-1.21.1-NeoForge-1.1.1.jar"
+    },
+    {
       "file": "earthworks-neoforge-1.21.1-0.6.0-alpha.7.jar",
       "baseName": "earthworks",
       "size": 2162421,
@@ -292,11 +313,25 @@
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/easy_npc-neoforge-1.21.1-7.22.2.jar"
     },
     {
+      "file": "easy-villagers-neoforge-1.21.1-1.1.49.jar",
+      "baseName": "easy-villagers",
+      "size": 456636,
+      "hash": "430a4b534c27d2fbbdf6c40bc3b9887a89a59d1a8cad6301246afc66dc721715",
+      "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/easy-villagers-neoforge-1.21.1-1.1.49.jar"
+    },
+    {
       "file": "effortless-1.21.1-4.2.0.jar",
       "baseName": "effortless",
       "size": 2449897,
       "hash": "5bd2ba58619219ff437edf9da085428d48a171b29f47837e947d73a43d7d4fed",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/effortless-1.21.1-4.2.0.jar"
+    },
+    {
+      "file": "elevatorid-neoforge-1.21.1-1.11.4.jar",
+      "baseName": "elevatorid",
+      "size": 191190,
+      "hash": "c3908b14549addaa18951c473d2d1f67a3df61bcf5599c6031e71ca5685bf14c",
+      "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/elevatorid-neoforge-1.21.1-1.11.4.jar"
     },
     {
       "file": "enderio-8.2.14-beta.jar",
@@ -320,6 +355,13 @@
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/entityculling-neoforge-1.12.2-mc1.21.1.jar"
     },
     {
+      "file": "EverlastingWinter-1.2.0-NeoForge-mc1.21.1.jar",
+      "baseName": "everlastingwinter",
+      "size": 556832,
+      "hash": "7cded5fea07074e325064aff79c20592f1d96fb8145260efbeffe59e16d286bb",
+      "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/EverlastingWinter-1.2.0-NeoForge-mc1.21.1.jar"
+    },
+    {
       "file": "excessive-utilities-1.21.1-1.12.0-build.77.jar",
       "baseName": "excessive-utilities",
       "size": 17638229,
@@ -339,6 +381,13 @@
       "size": 2123067,
       "hash": "c77f59ecac64b147250e217d8fcda58899d07c62088bdc3a2a135514561215b4",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/exdeorum-3.12.jar"
+    },
+    {
+      "file": "ExNihiloSequentia-1.21.1-7.0.3.5-build.LOCAL.jar",
+      "baseName": "exnihilosequentia",
+      "size": 1702823,
+      "hash": "2d948288c8b357a9bbd16c61249eead2e179bdf4fb6e3b84f986f95342c2e28e",
+      "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/ExNihiloSequentia-1.21.1-7.0.3.5-build.LOCAL.jar"
     },
     {
       "file": "extraconcrete-0.1.0-neoforge-1.21.1.jar",
@@ -733,6 +782,13 @@
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/powergrid-mc1.21.1-0.6.2.jar"
     },
     {
+      "file": "ProjectE-1.21.1-PE1.1.0.jar",
+      "baseName": "projecte",
+      "size": 2426228,
+      "hash": "fec9389d8b70fcf87331a0bcc41b78ada79c1e6326ef02a7bb6db9a1d5a4c48b",
+      "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/ProjectE-1.21.1-PE1.1.0.jar"
+    },
+    {
       "file": "rechiseled-1.3.0-neoforge-mc1.21.jar",
       "baseName": "rechiseled",
       "size": 13882705,
@@ -843,6 +899,13 @@
       "size": 916215,
       "hash": "6ff47b3b656aba56142d1f9793c94a20b9584d8827ee7efccc6d7831f3a356b9",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/spudaciousshops-1.10.3-neoforge-1.21.1.jar"
+    },
+    {
+      "file": "squatgrow-neoforge-21.1.4+mc1.21.1.jar",
+      "baseName": "squatgrow",
+      "size": 43876,
+      "hash": "737bb355c49f1439d4e085e5c4b7d2dcd8df8e66a3d125f3c7ce538fdec982b7",
+      "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/squatgrow-neoforge-21.1.4%2Bmc1.21.1.jar"
     },
     {
       "file": "StorageDrawers-neoforge-1.21.1-13.11.4.jar",
