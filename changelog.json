@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.6.1",
+    "date": "2026-12-22T21:05:27.381Z",
+    "added": [
+      "NovaCore-1.21.1-4.0.1-build.LOCAL.jar"
+    ],
+    "updated": [],
+    "removed": []
+  },
+  {
     "version": "1.6.0",
     "date": "2026-12-22T21:01:22.509Z",
     "added": [

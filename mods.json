@@ -1,6 +1,6 @@
 {
-  "version": "1.6.0",
-  "updatedAt": "2026-12-22T21:01:22.509Z",
+  "version": "1.6.1",
+  "updatedAt": "2026-12-22T21:05:27.381Z",
   "repo": "majedrora9/mc-mods",
   "releaseTag": "mods-latest",
   "mods": [
@@ -759,6 +759,13 @@
       "size": 2328280,
       "hash": "15c2cbde18f25d228b8da26d8c6a040f217f24cc73084b8176d3e18e7140971e",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/MysticalAgriculture-1.21.1-8.0.29.jar"
+    },
+    {
+      "file": "NovaCore-1.21.1-4.0.1-build.LOCAL.jar",
+      "baseName": "novacore",
+      "size": 78620,
+      "hash": "8ccbfdad23526b9e6810fec45cdd4862092e4c8b93d7e0e12a790609fb637eb3",
+      "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/NovaCore-1.21.1-4.0.1-build.LOCAL.jar"
     },
     {
       "file": "OreExcavation-NeoForge-1.21.1-1.16.43.jar",
