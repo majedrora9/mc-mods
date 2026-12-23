@@ -1,5 +1,58 @@
 [
   {
+    "version": "1.7.2",
+    "date": "2026-12-23T19:14:11.486Z",
+    "added": [
+      "annex_currency-1.0.0-neoforge-1.21.1.jar"
+    ],
+    "updated": [
+      {
+        "from": "carryon-neoforge-1.21.1-2.2.6.13.jar",
+        "to": "carryon-neoforge-1.21.1-2.2.8.jar"
+      },
+      {
+        "from": "easy_npc-neoforge-1.21.1-7.22.2.jar",
+        "to": "easy_npc-neoforge-1.21.1-7.24.0.jar"
+      },
+      {
+        "from": "easy_npc_bundle-neoforge-1.21.1-7.22.2.jar",
+        "to": "easy_npc_bundle-neoforge-1.21.1-7.24.0.jar"
+      },
+      {
+        "from": "easy_npc_config_ui-neoforge-1.21.1-7.22.2.jar",
+        "to": "easy_npc_config_ui-neoforge-1.21.1-7.24.0.jar"
+      },
+      {
+        "from": "effortless-1.21.1-4.2.0.jar",
+        "to": "effortless-1.21.1-4.2.2.jar"
+      },
+      {
+        "from": "excompressum-neoforge-1.21.1-21.1.15.0.jar",
+        "to": "excompressum-neoforge-1.21.1-21.1.16.0.jar"
+      },
+      {
+        "from": "itemcollectors-1.1.10-neoforge-mc1.21.jar",
+        "to": "itemcollectors-1.1.13-neoforge-mc1.21.jar"
+      },
+      {
+        "from": "MapFrontiers-1.21.1-neoforge-3.0.0-beta.14.jar",
+        "to": "MapFrontiers-1.21.1-neoforge-3.0.0-beta.15.jar"
+      },
+      {
+        "from": "supermartijn642corelib-1.1.26b-neoforge-mc1.21.jar",
+        "to": "supermartijn642corelib-1.1.29.1-neoforge-mc1.21.jar"
+      },
+      {
+        "from": "voicechat-neoforge-1.21.1-2.6.27.jar",
+        "to": "voicechat-neoforge-1.21.1-2.6.28.jar"
+      }
+    ],
+    "removed": [
+      "Mintage-V1.1.0.jar",
+      "tabs_sections-1.1.0.jar"
+    ]
+  },
+  {
     "version": "1.7.0",
     "date": "2026-12-23T16:16:08.613Z",
     "added": [
