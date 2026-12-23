@@ -1,0 +1,1731 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Annex Currency Studio | محرر عملات 16×16</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: IBM Plex Sans Arabic, Tajawal, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+
+    <!-- Google Material Symbols Rounded -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"IBM Plex Sans Arabic"', '"Tajawal"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace']
+                    },
+                    colors: {
+                        primary: {
+                            DEFAULT: '#5865f2',
+                            hover: '#4752c4',
+                            light: '#eef0ff',
+                            border: '#c7ccf9'
+                        },
+                        success: {
+                            DEFAULT: '#2c6e49',
+                            hover: '#1f5135',
+                            light: '#e8f3ec',
+                            border: '#b7dcc6'
+                        },
+                        surface: {
+                            DEFAULT: '#ffffff',
+                            subtle: '#f8fafc',
+                            border: '#e2e8f0'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body {
+            background-color: #f8fafc;
+            color: #0f172a;
+            font-family: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .material-symbols-rounded {
+            font-variation-settings: 'FILL' 0, 'wght' 450, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+            user-select: none;
+            line-height: 1;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 450, 'GRAD' 0, 'opsz' 24;
+        }
+
+        /* Crisp pixelated rendering */
+        .pixelated {
+            image-rendering: -moz-crisp-edges;
+            image-rendering: -webkit-crisp-edges;
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+        }
+
+        /* Checkerboard transparency backgrounds */
+        .checkerboard {
+            background-image:
+                linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
+                linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #e2e8f0 75%),
+                linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+            background-size: 16px 16px;
+            background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+            background-color: #ffffff;
+        }
+        .checkerboard-sm {
+            background-image:
+                linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
+                linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #e2e8f0 75%),
+                linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+            background-size: 8px 8px;
+            background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+            background-color: #ffffff;
+        }
+
+        /* Custom Thin Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Custom Dropdown Menu */
+        .c-dropdown-menu {
+            opacity: 0;
+            transform: translateY(-6px) scale(0.98);
+            pointer-events: none;
+            transition: opacity 0.16s ease, transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+            transform-origin: top center;
+        }
+        .c-dropdown.open .c-dropdown-menu {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+        .c-dropdown.open .c-dropdown-chevron {
+            transform: rotate(180deg);
+        }
+        .c-dropdown-chevron {
+            transition: transform 0.18s ease;
+        }
+
+        /* Active Tool & Template states */
+        .tool-btn.active {
+            background-color: #5865f2;
+            color: #ffffff;
+            border-color: #5865f2;
+            box-shadow: 0 4px 12px rgba(88, 101, 242, 0.25);
+        }
+        .tool-btn.active-alt {
+            background-color: #2c6e49;
+            color: #ffffff;
+            border-color: #2c6e49;
+        }
+
+        .currency-item.active {
+            background-color: #eef0ff;
+            border-color: #5865f2;
+            box-shadow: 0 0 0 1px #5865f2;
+        }
+
+        /* Toast animation */
+        @keyframes toastIn {
+            from { opacity: 0; transform: translate(-50%, 14px) scale(0.96); }
+            to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+        }
+        .toast-show {
+            animation: toastIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Modal animation */
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.95) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-card-in {
+            animation: modalIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Native Color Input styling */
+        input[type="color"] {
+            -webkit-appearance: none;
+            appearance: none;
+            border: none;
+            padding: 0;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="color"]::-webkit-color-swatch-wrapper {
+            padding: 0;
+        }
+        input[type="color"]::-webkit-color-swatch {
+            border: 1px solid #cbd5e1;
+            border-radius: 0.5rem;
+        }
+
+        /* Canvas touch handling */
+        #editorCanvas {
+            touch-action: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Header Bar -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-surface-border">
+        <div class="max-w-[1600px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <!-- Brand -->
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white shadow-sm shrink-0">
+                    <span class="material-symbols-rounded icon-fill text-2xl">payments</span>
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h1 class="text-base sm:text-lg font-bold text-slate-900 truncate">Annex Currency Studio</h1>
+                        <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-mono font-medium bg-primary-light text-primary border border-primary-border">
+                            16×16 • NeoForge 1.21.1
+                        </span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 truncate">محرر بكسلات ومدير ملف <code class="font-mono text-slate-700">currencies.json</code> الموحّد</p>
+                </div>
+            </div>
+
+            <!-- Header Quick Actions -->
+            <div class="flex items-center gap-2 shrink-0">
+                <button id="btnOpenImportJson" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-surface-subtle hover:bg-slate-100 text-slate-700 border border-surface-border transition-colors">
+                    <span class="material-symbols-rounded text-lg">upload_file</span>
+                    <span class="hidden md:inline">استيراد JSON</span>
+                </button>
+                <button id="btnDownloadAllPng" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-success-light hover:bg-[#dceee3] text-success border border-success-border transition-colors">
+                    <span class="material-symbols-rounded text-lg">collections</span>
+                    <span class="hidden md:inline">تحميل جميع الصور PNG</span>
+                </button>
+                <button id="btnDownloadJsonTop" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-primary hover:bg-primary-hover text-white shadow-sm transition-colors">
+                    <span class="material-symbols-rounded text-lg">download</span>
+                    <span>تحميل currencies.json</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main 3-Column Studio Layout -->
+    <main class="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+            <!-- Left Sidebar (in RTL: Right/First visually): Multi-Currency Library -->
+            <aside class="lg:col-span-3 bg-surface border border-surface-border rounded-2xl p-4 flex flex-col gap-3 lg:sticky lg:top-20">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                        <span class="material-symbols-rounded text-primary text-lg">folder_open</span>
+                        مكتبة العملات
+                        <span id="currencyCountBadge" class="text-[11px] font-mono bg-surface-subtle text-slate-600 border border-surface-border px-1.5 py-0.5 rounded-md">0</span>
+                    </h2>
+                    <button id="btnNewCurrency" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-primary hover:bg-primary-hover text-white transition-colors">
+                        <span class="material-symbols-rounded text-base">add</span>
+                        جديدة
+                    </button>
+                </div>
+
+                <!-- Search Input -->
+                <div class="relative">
+                    <span class="material-symbols-rounded text-slate-400 text-lg absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+                    <input type="text" id="librarySearch" placeholder="ابحث بالاسم أو ID..."
+                        class="w-full pr-9 pl-3 py-2 rounded-xl text-xs bg-surface-subtle border border-surface-border focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/15 outline-none transition-all">
+                </div>
+
+                <!-- Custom Dropdown: Filter Library -->
+                <div class="c-dropdown relative" id="dropdownFilter">
+                    <button type="button" class="c-dropdown-trigger w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium bg-surface-subtle hover:bg-slate-100 border border-surface-border text-slate-700 transition-colors" aria-haspopup="listbox" aria-expanded="false">
+                        <span class="flex items-center gap-2">
+                            <span class="material-symbols-rounded text-primary text-base" data-role="icon">filter_list</span>
+                            <span data-role="label">الكل</span>
+                        </span>
+                        <span class="material-symbols-rounded c-dropdown-chevron text-slate-400 text-lg">expand_more</span>
+                    </button>
+                    <div class="c-dropdown-menu absolute z-40 mt-1.5 w-full bg-white border border-surface-border rounded-xl shadow-lg py-1.5" role="listbox">
+                        <button type="button" class="c-dropdown-option w-full flex items-center justify-between px-3 py-2 text-xs font-medium text-slate-700 hover:bg-surface-subtle transition-colors" data-value="all" data-icon="filter_list">
+                            <span class="flex items-center gap-2">
+                                <span class="material-symbols-rounded text-slate-500 text-base">filter_list</span>
+                                الكل
+                            </span>
+                            <span class="material-symbols-rounded text-primary text-base check-icon hidden">check</span>
+                        </button>
+                        <button type="button" class="c-dropdown-option w-full flex items-center justify-between px-3 py-2 text-xs font-medium text-slate-700 hover:bg-surface-subtle transition-colors" data-value="bill" data-icon="payments">
+                            <span class="flex items-center gap-2">
+                                <span class="material-symbols-rounded text-success text-base">payments</span>
+                                ورقية (bill)
+                            </span>
+                            <span class="material-symbols-rounded text-primary text-base check-icon hidden">check</span>
+                        </button>
+                        <button type="button" class="c-dropdown-option w-full flex items-center justify-between px-3 py-2 text-xs font-medium text-slate-700 hover:bg-surface-subtle transition-colors" data-value="coin" data-icon="monetization_on">
+                            <span class="flex items-center gap-2">
+                                <span class="material-symbols-rounded text-amber-500 text-base">monetization_on</span>
+                                معدنية (coin)
+                            </span>
+                            <span class="material-symbols-rounded text-primary text-base check-icon hidden">check</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Currency List -->
+                <div id="currencyList" class="flex flex-col gap-2 max-h-[380px] overflow-y-auto pl-1"></div>
+
+                <!-- Selected Currency Actions -->
+                <div class="grid grid-cols-2 gap-2 pt-2 border-t border-surface-border">
+                    <button id="btnDuplicateCurrency" class="inline-flex items-center justify-center gap-1 py-2 px-2.5 rounded-xl text-xs font-medium bg-surface-subtle hover:bg-slate-100 text-slate-700 border border-surface-border transition-colors">
+                        <span class="material-symbols-rounded text-base">content_copy</span>
+                        تكرار
+                    </button>
+                    <button id="btnDeleteCurrency" class="inline-flex items-center justify-center gap-1 py-2 px-2.5 rounded-xl text-xs font-medium bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 transition-colors">
+                        <span class="material-symbols-rounded text-base">delete</span>
+                        حذف
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Center Panel: 16x16 Pixel Art Editor -->
+            <section class="lg:col-span-5 bg-surface border border-surface-border rounded-2xl p-4 sm:p-5 flex flex-col gap-4">
+                <!-- Editor Header & Coordinates -->
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-rounded text-primary text-lg">draw</span>
+                        <h2 class="text-sm font-bold text-slate-900">لوحة الرسم (16×16)</h2>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="cursorCoords" class="font-mono text-[11px] bg-surface-subtle text-slate-600 border border-surface-border px-2 py-1 rounded-lg">X: - , Y: -</span>
+                        <!-- Hidden PNG importer -->
+                        <input type="file" id="importPngInput" accept="image/png" class="hidden">
+                        <button id="btnImportPng" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-surface-subtle hover:bg-slate-100 text-slate-700 border border-surface-border transition-colors" title="استيراد صورة PNG وتحويلها إلى 16×16">
+                            <span class="material-symbols-rounded text-base">image</span>
+                            استيراد PNG
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Toolbar -->
+                <div class="flex flex-wrap items-center gap-1.5 bg-surface-subtle p-2 rounded-xl border border-surface-border">
+                    <button class="tool-btn active flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white text-slate-700 border border-surface-border hover:bg-slate-50 transition-all" data-tool="pen" title="قلم (P)">
+                        <span class="material-symbols-rounded text-base">edit</span>
+                        قلم
+                    </button>
+                    <button class="tool-btn flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white text-slate-700 border border-surface-border hover:bg-slate-50 transition-all" data-tool="eraser" title="ممحاة (E)">
+                        <span class="material-symbols-rounded text-base">ink_eraser</span>
+                        ممحاة
+                    </button>
+                    <button class="tool-btn flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white text-slate-700 border border-surface-border hover:bg-slate-50 transition-all" data-tool="fill" title="تعبئة دلو (G)">
+                        <span class="material-symbols-rounded text-base">format_color_fill</span>
+                        تعبئة
+                    </button>
+                    <button class="tool-btn flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white text-slate-700 border border-surface-border hover:bg-slate-50 transition-all" data-tool="picker" title="قطارة (I)">
+                        <span class="material-symbols-rounded text-base">colorize</span>
+                        قطارة
+                    </button>
+
+                    <div class="w-px h-6 bg-slate-200 mx-0.5 hidden sm:block"></div>
+
+                    <button id="btnMirrorX" class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white text-slate-700 border border-surface-border hover:bg-slate-50 transition-all" title="تناظر أفقي أثناء الرسم (M)">
+                        <span class="material-symbols-rounded text-base">flip</span>
+                        تناظر X
+                    </button>
+                    <button id="btnToggleGrid" class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-primary-light text-primary border border-primary-border transition-all" title="إظهار / إخفاء الشبكة">
+                        <span class="material-symbols-rounded text-base">grid_on</span>
+                    </button>
+                    <button id="btnUndo" class="flex items-center justify-center p-1.5 rounded-lg bg-white text-slate-700 border border-surface-border hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-all" title="تراجع (Ctrl+Z)">
+                        <span class="material-symbols-rounded text-base">undo</span>
+                    </button>
+                    <button id="btnRedo" class="flex items-center justify-center p-1.5 rounded-lg bg-white text-slate-700 border border-surface-border hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-all" title="إعادة (Ctrl+Y)">
+                        <span class="material-symbols-rounded text-base">redo</span>
+                    </button>
+                    <button id="btnClearCanvas" class="flex items-center justify-center p-1.5 rounded-lg bg-red-50 text-red-600 border border-red-200 hover:bg-red-100 transition-all mr-auto" title="مسح اللوحة">
+                        <span class="material-symbols-rounded text-base">delete_sweep</span>
+                    </button>
+                </div>
+
+                <!-- Interactive 16x16 Canvas -->
+                <div class="flex flex-col items-center">
+                    <div class="w-full max-w-[380px] aspect-square checkerboard rounded-2xl p-1.5 border border-slate-300 shadow-inner">
+                        <canvas id="editorCanvas" width="384" height="384" class="w-full h-full rounded-xl cursor-crosshair pixelated block"></canvas>
+                    </div>
+                </div>
+
+                <!-- Color Picker & Palette -->
+                <div class="bg-surface-subtle p-3 rounded-xl border border-surface-border flex flex-col gap-2.5">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <div class="flex items-center gap-2">
+                            <input type="color" id="colorPicker" value="#2c6e49" class="w-8 h-8 rounded-lg shrink-0" title="اختر أي لون">
+                            <div>
+                                <div class="text-[11px] text-slate-500">اللون النشط</div>
+                                <div id="colorHexLabel" class="font-mono text-xs font-semibold text-slate-800">#2c6e49</div>
+                            </div>
+                        </div>
+                        <div id="recentColorsRow" class="flex items-center gap-1.5 flex-wrap"></div>
+                    </div>
+                    <div id="paletteGrid" class="grid grid-cols-10 sm:grid-cols-12 gap-1.5"></div>
+                </div>
+
+                <!-- Template Custom Dropdown + Quick Buttons -->
+                <div class="pt-2 border-t border-surface-border flex flex-col gap-2.5">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                            <span class="material-symbols-rounded text-primary text-base">style</span>
+                            قوالب سريعة
+                        </span>
+                        <!-- Custom Dropdown: Template Selector -->
+                        <div class="c-dropdown relative w-48" id="dropdownTemplate">
+                            <button type="button" class="c-dropdown-trigger w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs font-medium bg-surface-subtle hover:bg-slate-100 border border-surface-border text-slate-700 transition-colors" aria-haspopup="listbox" aria-expanded="false">
+                                <span class="flex items-center gap-2 truncate">
+                                    <span class="w-3 h-3 rounded-sm bg-success border border-black/15 shrink-0" data-role="swatch"></span>
+                                    <span data-role="label" class="truncate">اختر قالباً...</span>
+                                </span>
+                                <span class="material-symbols-rounded c-dropdown-chevron text-slate-400 text-base shrink-0">expand_more</span>
+                            </button>
+                            <div class="c-dropdown-menu absolute z-40 mt-1.5 left-0 w-full bg-white border border-surface-border rounded-xl shadow-lg py-1.5 max-h-60 overflow-y-auto" role="listbox" id="templateDropdownOptions"></div>
+                        </div>
+                    </div>
+                    <div id="quickTemplatesRow" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
+                </div>
+
+                <!-- Live Multi-size Preview -->
+                <div class="bg-surface-subtle rounded-xl p-3 border border-surface-border flex items-center justify-between gap-3 flex-wrap">
+                    <div class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                        <span class="material-symbols-rounded text-primary text-base">visibility</span>
+                        معاينة حية
+                    </div>
+                    <div class="flex items-end gap-4">
+                        <div class="flex flex-col items-center gap-1">
+                            <div class="w-16 h-16 checkerboard-sm rounded-lg border border-slate-300 flex items-center justify-center bg-white">
+                                <canvas id="preview64" width="64" height="64" class="pixelated w-16 h-16"></canvas>
+                            </div>
+                            <span class="font-mono text-[10px] text-slate-500">4× (64px)</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-1">
+                            <div class="w-9 h-9 checkerboard-sm rounded-md border border-slate-300 flex items-center justify-center bg-white">
+                                <canvas id="preview32" width="32" height="32" class="pixelated w-8 h-8"></canvas>
+                            </div>
+                            <span class="font-mono text-[10px] text-slate-500">2× (32px)</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-1">
+                            <div class="w-6 h-6 checkerboard-sm rounded border border-slate-300 flex items-center justify-center bg-white">
+                                <canvas id="preview16" width="16" height="16" class="pixelated w-4 h-4"></canvas>
+                            </div>
+                            <span class="font-mono text-[10px] text-slate-500">1× (16px)</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel (in RTL: Left/Last visually): Properties & Unified Export -->
+            <aside class="lg:col-span-4 flex flex-col gap-5">
+
+                <!-- Properties Card -->
+                <div class="bg-surface border border-surface-border rounded-2xl p-4 flex flex-col gap-3.5">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                            <span class="material-symbols-rounded text-primary text-lg">tune</span>
+                            خصائص العملة المحددة
+                        </h2>
+                        <span id="savedIndicator" class="inline-flex items-center gap-1 text-[11px] font-medium text-success">
+                            <span class="material-symbols-rounded text-sm">cloud_done</span>
+                            محفوظ تلقائياً
+                        </span>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div>
+                            <label for="inputId" class="block text-xs font-semibold text-slate-700 mb-1">معرّف العملة (ID)</label>
+                            <input type="text" id="inputId" dir="ltr" placeholder="lira_100"
+                                class="w-full px-3 py-2 rounded-xl text-sm font-mono bg-surface-subtle border border-surface-border focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/15 outline-none transition-all">
+                            <p class="text-[11px] text-slate-400 mt-1">أحرف إنجليزية صغيرة وأرقام وشرطة سفلية (_) فقط.</p>
+                        </div>
+
+                        <div>
+                            <label for="inputName" class="block text-xs font-semibold text-slate-700 mb-1">الاسم الظاهر داخل اللعبة</label>
+                            <input type="text" id="inputName" placeholder="100 ليرة"
+                                class="w-full px-3 py-2 rounded-xl text-sm bg-surface-subtle border border-surface-border focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/15 outline-none transition-all">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label for="inputDenom" class="block text-xs font-semibold text-slate-700 mb-1">قيمة الفئة</label>
+                                <input type="number" id="inputDenom" min="1" step="1"
+                                    class="w-full px-3 py-2 rounded-xl text-sm font-mono bg-surface-subtle border border-surface-border focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/15 outline-none transition-all">
+                            </div>
+
+                            <!-- Custom Dropdown: Currency Type -->
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">نوع العملة</label>
+                                <div class="c-dropdown relative" id="dropdownType">
+                                    <button type="button" class="c-dropdown-trigger w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold bg-surface-subtle hover:bg-slate-100 border border-surface-border text-slate-800 transition-colors" aria-haspopup="listbox" aria-expanded="false">
+                                        <span class="flex items-center gap-1.5 truncate">
+                                            <span class="material-symbols-rounded text-success text-base" data-role="icon">payments</span>
+                                            <span data-role="label">ورقية (bill)</span>
+                                        </span>
+                                        <span class="material-symbols-rounded c-dropdown-chevron text-slate-400 text-lg shrink-0">expand_more</span>
+                                    </button>
+                                    <div class="c-dropdown-menu absolute z-40 mt-1.5 w-full bg-white border border-surface-border rounded-xl shadow-lg py-1.5" role="listbox">
+                                        <button type="button" class="c-dropdown-option w-full flex items-center justify-between px-3 py-2 text-xs font-medium text-slate-700 hover:bg-surface-subtle transition-colors" data-value="bill" data-icon="payments">
+                                            <span class="flex items-center gap-2">
+                                                <span class="material-symbols-rounded text-success text-base">payments</span>
+                                                ورقية (bill)
+                                            </span>
+                                            <span class="material-symbols-rounded text-primary text-base check-icon hidden">check</span>
+                                        </button>
+                                        <button type="button" class="c-dropdown-option w-full flex items-center justify-between px-3 py-2 text-xs font-medium text-slate-700 hover:bg-surface-subtle transition-colors" data-value="coin" data-icon="monetization_on">
+                                            <span class="flex items-center gap-2">
+                                                <span class="material-symbols-rounded text-amber-500 text-base">monetization_on</span>
+                                                معدنية (coin)
+                                            </span>
+                                            <span class="material-symbols-rounded text-primary text-base check-icon hidden">check</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label for="inputImage" class="block text-xs font-semibold text-slate-700">اسم ملف الصورة</label>
+                                <label class="inline-flex items-center gap-1.5 text-[11px] text-slate-500 cursor-pointer select-none">
+                                    <input type="checkbox" id="chkAutoImage" checked class="accent-primary rounded">
+                                    تلقائي من ID
+                                </label>
+                            </div>
+                            <input type="text" id="inputImage" dir="ltr" placeholder="lira_100.png"
+                                class="w-full px-3 py-2 rounded-xl text-sm font-mono bg-surface-subtle border border-surface-border focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/15 outline-none transition-all">
+                        </div>
+
+                        <button id="btnDownloadSinglePng" class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-semibold bg-success hover:bg-success-hover text-white shadow-sm transition-colors">
+                            <span class="material-symbols-rounded text-lg">download</span>
+                            تحميل صورة العملة PNG (16×16)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live In-Game Commands Card -->
+                <div class="bg-surface border border-surface-border rounded-2xl p-4 flex flex-col gap-2.5">
+                    <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                        <span class="material-symbols-rounded text-primary text-lg">terminal</span>
+                        أوامر التجربة داخل اللعبة
+                    </h2>
+
+                    <div class="flex items-center justify-between gap-2 bg-surface-subtle border border-surface-border rounded-xl px-3 py-2">
+                        <code dir="ltr" class="font-mono text-xs text-slate-800 truncate">/currency reload</code>
+                        <button id="btnCopyReload" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium bg-white hover:bg-slate-100 text-slate-700 border border-surface-border shrink-0 transition-colors">
+                            <span class="material-symbols-rounded text-sm">content_copy</span>
+                            نسخ
+                        </button>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2 bg-surface-subtle border border-surface-border rounded-xl px-3 py-2">
+                        <code id="cmdGiveText" dir="ltr" class="font-mono text-xs text-slate-800 truncate">/currency give lira_100 5</code>
+                        <button id="btnCopyGive" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium bg-white hover:bg-slate-100 text-slate-700 border border-surface-border shrink-0 transition-colors">
+                            <span class="material-symbols-rounded text-sm">content_copy</span>
+                            نسخ
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Unified currencies.json Output -->
+                <div class="bg-surface border border-surface-border rounded-2xl p-4 flex flex-col gap-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                            <span class="material-symbols-rounded text-primary text-lg">data_object</span>
+                            ملف <code class="font-mono text-xs bg-surface-subtle px-1.5 py-0.5 rounded border border-surface-border">currencies.json</code>
+                        </h2>
+                        <span class="text-[11px] text-slate-500">موحّد لجميع العملات</span>
+                    </div>
+
+                    <pre id="jsonOutput" dir="ltr" class="bg-slate-900 text-emerald-300 font-mono text-[11px] leading-relaxed p-3.5 rounded-xl max-h-60 overflow-auto border border-slate-800 select-all"></pre>
+
+                    <div class="grid grid-cols-2 gap-2">
+                        <button id="btnCopyFullJson" class="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-semibold bg-primary hover:bg-primary-hover text-white transition-colors">
+                            <span class="material-symbols-rounded text-base">content_copy</span>
+                            نسخ JSON الكامل
+                        </button>
+                        <button id="btnDownloadJson" class="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-semibold bg-surface-subtle hover:bg-slate-100 text-slate-800 border border-surface-border transition-colors">
+                            <span class="material-symbols-rounded text-base">download</span>
+                            تحميل currencies.json
+                        </button>
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- Hidden 16x16 Export Canvas -->
+    <canvas id="exportCanvas" width="16" height="16" class="hidden"></canvas>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 bg-slate-900 text-white px-4 py-2.5 rounded-full shadow-xl text-xs sm:text-sm font-medium border border-slate-700/80">
+        <span id="toastIcon" class="material-symbols-rounded text-emerald-400 text-lg">check_circle</span>
+        <span id="toastText">تمت العملية بنجاح</span>
+    </div>
+
+    <!-- Modal: Confirm Delete Currency -->
+    <div id="modalDelete" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-[2px]">
+        <div class="modal-card-in bg-white border border-surface-border rounded-2xl shadow-2xl w-full max-w-sm p-5">
+            <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0">
+                    <span class="material-symbols-rounded text-2xl">delete_forever</span>
+                </div>
+                <div>
+                    <h3 class="text-sm font-bold text-slate-900">تأكيد حذف العملة</h3>
+                    <p class="text-xs text-slate-500">لا يمكن التراجع عن هذه العملية.</p>
+                </div>
+            </div>
+            <p class="text-xs text-slate-700 bg-surface-subtle border border-surface-border rounded-xl p-3 mb-4">
+                هل أنت متأكد من حذف العملة <strong id="deleteTargetName" class="text-slate-900"></strong>؟
+            </p>
+            <div class="flex items-center justify-end gap-2">
+                <button data-close-modal="modalDelete" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-surface-subtle hover:bg-slate-100 text-slate-700 border border-surface-border transition-colors">إلغاء</button>
+                <button id="btnConfirmDelete" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-red-600 hover:bg-red-700 text-white transition-colors">نعم، احذف العملة</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Confirm Clear Canvas -->
+    <div id="modalClear" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-[2px]">
+        <div class="modal-card-in bg-white border border-surface-border rounded-2xl shadow-2xl w-full max-w-sm p-5">
+            <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                    <span class="material-symbols-rounded text-2xl">warning</span>
+                </div>
+                <div>
+                    <h3 class="text-sm font-bold text-slate-900">مسح لوحة الرسم</h3>
+                    <p class="text-xs text-slate-500">سيتم تفريغ جميع البكسلات في العملة الحالية.</p>
+                </div>
+            </div>
+            <div class="flex items-center justify-end gap-2 mt-4">
+                <button data-close-modal="modalClear" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-surface-subtle hover:bg-slate-100 text-slate-700 border border-surface-border transition-colors">إلغاء</button>
+                <button id="btnConfirmClear" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-red-600 hover:bg-red-700 text-white transition-colors">مسح اللوحة</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Import currencies.json -->
+    <div id="modalImportJson" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-[2px]">
+        <div class="modal-card-in bg-white border border-surface-border rounded-2xl shadow-2xl w-full max-w-lg p-5 flex flex-col gap-3.5">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-primary-light text-primary flex items-center justify-center">
+                        <span class="material-symbols-rounded text-xl">upload_file</span>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-900">استيراد <code class="font-mono">currencies.json</code></h3>
+                        <p class="text-[11px] text-slate-500">ارفع ملف JSON أو الصق محتواه مباشرةً</p>
+                    </div>
+                </div>
+                <button data-close-modal="modalImportJson" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 transition-colors">
+                    <span class="material-symbols-rounded text-xl">close</span>
+                </button>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <input type="file" id="importJsonFileInput" accept="application/json,.json" class="hidden">
+                <button id="btnPickJsonFile" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-surface-subtle hover:bg-slate-100 text-slate-700 border border-surface-border transition-colors">
+                    <span class="material-symbols-rounded text-base">folder_open</span>
+                    اختيار ملف من الجهاز
+                </button>
+                <div class="flex items-center gap-1 mr-auto bg-surface-subtle p-1 rounded-xl border border-surface-border">
+                    <button type="button" id="modeMerge" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-primary shadow-sm transition-all">دمج مع الحالية</button>
+                    <button type="button" id="modeReplace" class="px-2.5 py-1 rounded-lg text-[11px] font-medium text-slate-600 transition-all">استبدال الكل</button>
+                </div>
+            </div>
+
+            <textarea id="importJsonTextarea" dir="ltr" rows="7" placeholder='{ "usd_50": { "name": "50 دولار", "denomination": 50, "type": "bill", "image": "usd_50.png" } }'
+                class="w-full p-3 rounded-xl font-mono text-xs bg-slate-900 text-emerald-300 border border-slate-700 outline-none focus:ring-2 focus:ring-primary/40 resize-none"></textarea>
+
+            <div class="flex items-center justify-end gap-2">
+                <button data-close-modal="modalImportJson" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-surface-subtle hover:bg-slate-100 text-slate-700 border border-surface-border transition-colors">إلغاء</button>
+                <button id="btnApplyImportJson" class="px-4 py-2 rounded-xl text-xs font-semibold bg-primary hover:bg-primary-hover text-white transition-colors">استيراد الآن</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (() => {
+            const GRID = 16;
+            const STORAGE_KEY = 'annex_currency_studio_v1';
+            const MAX_HISTORY = 35;
+
+            // --- Curated Color Palette ---
+            const PALETTE = [
+                '#1b4332', '#2c6e49', '#40916c', '#52b788', '#95d5b2', '#d8f3dc',
+                '#78350f', '#b45309', '#d97706', '#f59e0b', '#fbbf24', '#fef08a',
+                '#1e3a8a', '#1d4ed8', '#3b82f6', '#93c5fd', '#5b21b6', '#a78bfa',
+                '#7c2d12', '#c2410c', '#ea580c', '#dc2626', '#f87171', '#fca5a5',
+                '#0f172a', '#334155', '#64748b', '#94a3b8', '#cbd5e1', '#ffffff'
+            ];
+
+            // --- Pixel Helpers ---
+            const emptyGrid = () => Array.from({ length: GRID }, () => Array(GRID).fill(null));
+            const cloneGrid = (g) => g.map(r => [...r]);
+
+            function patternToGrid(rows, colors) {
+                const g = emptyGrid();
+                for (let y = 0; y < GRID; y++) {
+                    const row = rows[y] || '';
+                    for (let x = 0; x < GRID; x++) {
+                        const ch = row[x];
+                        if (ch && colors[ch]) g[y][x] = colors[ch];
+                    }
+                }
+                return g;
+            }
+
+            const BILL_PATTERN = [
+                '................',
+                '................',
+                '.BBBBBBBBBBBBBB.',
+                '.BCCCCCCCCCCCCB.',
+                '.BCLLLLLLLLLLCB.',
+                '.BCLDDCCCCDDLCB.',
+                '.BCLCDMMMMDCLCB.',
+                '.BCLCMEEEEMCLCB.',
+                '.BCLCMEEEEMCLCB.',
+                '.BCLCDMMMMDCLCB.',
+                '.BCLDDCCCCDDLCB.',
+                '.BCLLLLLLLLLLCB.',
+                '.BCCCCCCCCCCCCB.',
+                '.BBBBBBBBBBBBBB.',
+                '................',
+                '................'
+            ];
+
+            const COIN_PATTERN = [
+                '................',
+                '.....BBBBBB.....',
+                '...BBHHHHHHBB...',
+                '..BHHCCCCCCCHB..',
+                '..BHCLMMMMMLCB..',
+                '.BHCMLDDDDMLCHB.',
+                '.BHCMDMMMMDMCHB.',
+                '.BHCMDMHHMDMCHB.',
+                '.BHCMDMHHMDMCHB.',
+                '.BHCMDMMMMDMCHB.',
+                '.BHCMLDDDDMLCHB.',
+                '..BHCLMMMMMLCB..',
+                '..BDCCCCCCCCDB..',
+                '...BBDDDDDDBB...',
+                '.....BBBBBB.....',
+                '................'
+            ];
+
+            const TEMPLATES = [
+                {
+                    id: 'bill_green', name: 'ورقة خضراء', type: 'bill', swatch: '#2c6e49',
+                    grid: patternToGrid(BILL_PATTERN, { B: '#1b4332', C: '#40916c', L: '#95d5b2', D: '#2c6e49', M: '#52b788', E: '#d8f3dc' })
+                },
+                {
+                    id: 'bill_blue', name: 'ورقة زرقاء', type: 'bill', swatch: '#2563eb',
+                    grid: patternToGrid(BILL_PATTERN, { B: '#1e3a8a', C: '#2563eb', L: '#93c5fd', D: '#1d4ed8', M: '#3b82f6', E: '#eff6ff' })
+                },
+                {
+                    id: 'bill_gold', name: 'ورقة ذهبية', type: 'bill', swatch: '#d97706',
+                    grid: patternToGrid(BILL_PATTERN, { B: '#78350f', C: '#d97706', L: '#fde68a', D: '#b45309', M: '#f59e0b', E: '#fefce8' })
+                },
+                {
+                    id: 'coin_gold', name: 'عملة ذهبية', type: 'coin', swatch: '#f59e0b',
+                    grid: patternToGrid(COIN_PATTERN, { B: '#78350f', H: '#fef08a', C: '#f59e0b', L: '#fde047', M: '#d97706', D: '#b45309' })
+                },
+                {
+                    id: 'coin_silver', name: 'عملة فضية', type: 'coin', swatch: '#94a3b8',
+                    grid: patternToGrid(COIN_PATTERN, { B: '#334155', H: '#ffffff', C: '#cbd5e1', L: '#f1f5f9', M: '#94a3b8', D: '#64748b' })
+                },
+                {
+                    id: 'coin_bronze', name: 'عملة برونزية', type: 'coin', swatch: '#c2410c',
+                    grid: patternToGrid(COIN_PATTERN, { B: '#431407', H: '#fdba74', C: '#ea580c', L: '#fed7aa', M: '#c2410c', D: '#9a3412' })
+                }
+            ];
+
+            // --- App State ---
+            let currencies = [];
+            let activeUid = null;
+            let filterType = 'all';
+            let searchQuery = '';
+
+            let tool = 'pen';
+            let color = '#2c6e49';
+            let mirrorX = false;
+            let showGrid = true;
+            let isDrawing = false;
+            let recentColors = ['#2c6e49', '#f59e0b', '#3b82f6'];
+            let history = [];
+            let historyIdx = -1;
+            let importMode = 'merge';
+
+            // --- DOM Refs ---
+            const editorCanvas = document.getElementById('editorCanvas');
+            const editorCtx = editorCanvas.getContext('2d');
+            const exportCanvas = document.getElementById('exportCanvas');
+            const exportCtx = exportCanvas.getContext('2d');
+            const preview64 = document.getElementById('preview64');
+            const preview32 = document.getElementById('preview32');
+            const preview16 = document.getElementById('preview16');
+            const cursorCoords = document.getElementById('cursorCoords');
+
+            const currencyListEl = document.getElementById('currencyList');
+            const currencyCountBadge = document.getElementById('currencyCountBadge');
+            const librarySearch = document.getElementById('librarySearch');
+
+            const inputId = document.getElementById('inputId');
+            const inputName = document.getElementById('inputName');
+            const inputDenom = document.getElementById('inputDenom');
+            const inputImage = document.getElementById('inputImage');
+            const chkAutoImage = document.getElementById('chkAutoImage');
+
+            const jsonOutput = document.getElementById('jsonOutput');
+            const cmdGiveText = document.getElementById('cmdGiveText');
+            const colorPicker = document.getElementById('colorPicker');
+            const colorHexLabel = document.getElementById('colorHexLabel');
+            const paletteGrid = document.getElementById('paletteGrid');
+            const recentColorsRow = document.getElementById('recentColorsRow');
+            const btnUndo = document.getElementById('btnUndo');
+            const btnRedo = document.getElementById('btnRedo');
+            const btnMirrorX = document.getElementById('btnMirrorX');
+            const btnToggleGrid = document.getElementById('btnToggleGrid');
+
+            // --- Utility Functions ---
+            const makeUid = () => 'cur_' + Math.random().toString(36).slice(2, 10);
+            const sanitizeId = (raw) => raw.trim().toLowerCase().replace(/\s+/g, '_').replace(/[^a-z0-9_]/g, '');
+
+            let toastTimer = null;
+            function showToast(text, icon = 'check_circle', isError = false) {
+                const toast = document.getElementById('toast');
+                const toastIcon = document.getElementById('toastIcon');
+                const toastText = document.getElementById('toastText');
+                toastText.textContent = text;
+                toastIcon.textContent = icon;
+                toastIcon.className = `material-symbols-rounded text-lg ${isError ? 'text-red-400' : 'text-emerald-400'}`;
+                toast.classList.remove('hidden', 'toast-show');
+                toast.classList.add('flex');
+                void toast.offsetWidth;
+                toast.classList.add('toast-show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toast.classList.add('hidden');
+                    toast.classList.remove('flex', 'toast-show');
+                }, 2600);
+            }
+
+            function openModal(id) {
+                const el = document.getElementById(id);
+                el.classList.remove('hidden');
+                el.classList.add('flex');
+            }
+            function closeModal(id) {
+                const el = document.getElementById(id);
+                el.classList.add('hidden');
+                el.classList.remove('flex');
+            }
+
+            function copyText(text, msg) {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand('copy');
+                    showToast(msg, 'content_copy');
+                } catch {
+                    showToast('تعذر النسخ التلقائي', 'error', true);
+                }
+                document.body.removeChild(ta);
+            }
+
+            // --- Custom Dropdown System ---
+            function closeAllDropdowns() {
+                document.querySelectorAll('.c-dropdown.open').forEach(dd => {
+                    dd.classList.remove('open');
+                    dd.querySelector('.c-dropdown-trigger')?.setAttribute('aria-expanded', 'false');
+                });
+            }
+
+            function setupDropdown(containerId, onSelect) {
+                const dd = document.getElementById(containerId);
+                if (!dd) return null;
+                const trigger = dd.querySelector('.c-dropdown-trigger');
+
+                trigger.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const isOpen = dd.classList.contains('open');
+                    closeAllDropdowns();
+                    if (!isOpen) {
+                        dd.classList.add('open');
+                        trigger.setAttribute('aria-expanded', 'true');
+                    }
+                });
+
+                function setValue(val, silent = false) {
+                    const opts = dd.querySelectorAll('.c-dropdown-option');
+                    let matched = null;
+                    opts.forEach(opt => {
+                        const isMatch = opt.dataset.value === val;
+                        opt.classList.toggle('bg-primary-light', isMatch);
+                        opt.classList.toggle('text-primary', isMatch);
+                        const check = opt.querySelector('.check-icon');
+                        if (check) check.classList.toggle('hidden', !isMatch);
+                        if (isMatch) matched = opt;
+                    });
+                    if (matched) {
+                        const labelEl = trigger.querySelector('[data-role="label"]');
+                        const iconEl = trigger.querySelector('[data-role="icon"]');
+                        const swatchEl = trigger.querySelector('[data-role="swatch"]');
+                        if (labelEl) labelEl.textContent = matched.dataset.label || matched.textContent.replace('check', '').trim();
+                        if (iconEl && matched.dataset.icon) {
+                            iconEl.textContent = matched.dataset.icon;
+                            iconEl.className = `material-symbols-rounded text-base ${val === 'coin' ? 'text-amber-500' : val === 'bill' ? 'text-success' : 'text-primary'}`;
+                        }
+                        if (swatchEl && matched.dataset.swatch) {
+                            swatchEl.style.backgroundColor = matched.dataset.swatch;
+                        }
+                        if (!silent && onSelect) onSelect(val);
+                    }
+                }
+
+                dd.addEventListener('click', (e) => {
+                    const opt = e.target.closest('.c-dropdown-option');
+                    if (!opt) return;
+                    setValue(opt.dataset.value, false);
+                    closeAllDropdowns();
+                });
+
+                return { setValue };
+            }
+
+            document.addEventListener('click', closeAllDropdowns);
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeAllDropdowns();
+                    ['modalDelete', 'modalClear', 'modalImportJson'].forEach(closeModal);
+                }
+            });
+
+            // --- Persistence ---
+            function saveState() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify({ currencies, activeUid }));
+                } catch {}
+            }
+
+            function loadState() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        if (Array.isArray(parsed.currencies) && parsed.currencies.length > 0) {
+                            currencies = parsed.currencies;
+                            activeUid = parsed.activeUid || currencies[0].uid;
+                            return;
+                        }
+                    }
+                } catch {}
+
+                // Starter examples on first load
+                currencies = [
+                    {
+                        uid: makeUid(),
+                        id: 'lira_100',
+                        name: '100 ليرة',
+                        denomination: 100,
+                        type: 'bill',
+                        image: 'lira_100.png',
+                        autoImage: true,
+                        pixels: cloneGrid(TEMPLATES[0].grid)
+                    },
+                    {
+                        uid: makeUid(),
+                        id: 'gold_coin',
+                        name: 'دينار ذهبي',
+                        denomination: 1,
+                        type: 'coin',
+                        image: 'gold_coin.png',
+                        autoImage: true,
+                        pixels: cloneGrid(TEMPLATES[3].grid)
+                    }
+                ];
+                activeUid = currencies[0].uid;
+            }
+
+            function getActive() {
+                return currencies.find(c => c.uid === activeUid) || currencies[0];
+            }
+
+            // --- History ---
+            function resetHistory() {
+                const cur = getActive();
+                history = [cloneGrid(cur.pixels)];
+                historyIdx = 0;
+                updateHistoryBtns();
+            }
+            function pushHistory() {
+                const cur = getActive();
+                history = history.slice(0, historyIdx + 1);
+                history.push(cloneGrid(cur.pixels));
+                if (history.length > MAX_HISTORY) history.shift();
+                else historyIdx++;
+                updateHistoryBtns();
+                saveState();
+            }
+            function updateHistoryBtns() {
+                btnUndo.disabled = historyIdx <= 0;
+                btnRedo.disabled = historyIdx >= history.length - 1;
+            }
+
+            // --- Rendering ---
+            function drawGridToCanvas(grid, canvas) {
+                const ctx = canvas.getContext('2d');
+                ctx.imageSmoothingEnabled = false;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                const s = canvas.width / GRID;
+                for (let y = 0; y < GRID; y++) {
+                    for (let x = 0; x < GRID; x++) {
+                        if (grid[y][x]) {
+                            ctx.fillStyle = grid[y][x];
+                            ctx.fillRect(x * s, y * s, s, s);
+                        }
+                    }
+                }
+            }
+
+            function renderEditor() {
+                const cur = getActive();
+                const w = editorCanvas.width;
+                const cell = w / GRID;
+                editorCtx.clearRect(0, 0, w, w);
+
+                for (let y = 0; y < GRID; y++) {
+                    for (let x = 0; x < GRID; x++) {
+                        const c = cur.pixels[y][x];
+                        if (c) {
+                            editorCtx.fillStyle = c;
+                            editorCtx.fillRect(x * cell, y * cell, cell, cell);
+                        }
+                    }
+                }
+
+                if (showGrid) {
+                    editorCtx.strokeStyle = 'rgba(15, 23, 42, 0.1)';
+                    editorCtx.lineWidth = 1;
+                    editorCtx.beginPath();
+                    for (let i = 0; i <= GRID; i++) {
+                        const p = i * cell + 0.5;
+                        editorCtx.moveTo(p, 0); editorCtx.lineTo(p, w);
+                        editorCtx.moveTo(0, p); editorCtx.lineTo(w, p);
+                    }
+                    editorCtx.stroke();
+                }
+
+                if (mirrorX) {
+                    editorCtx.save();
+                    editorCtx.strokeStyle = 'rgba(88, 101, 242, 0.65)';
+                    editorCtx.setLineDash([6, 4]);
+                    editorCtx.lineWidth = 2;
+                    editorCtx.beginPath();
+                    editorCtx.moveTo(w / 2, 0);
+                    editorCtx.lineTo(w / 2, w);
+                    editorCtx.stroke();
+                    editorCtx.restore();
+                }
+
+                // Update Previews & Export Canvas
+                drawGridToCanvas(cur.pixels, exportCanvas);
+                [preview16, preview32, preview64].forEach(cv => drawGridToCanvas(cur.pixels, cv));
+
+                // Update thumbnail in sidebar if rendered
+                const thumb = currencyListEl.querySelector(`canvas[data-uid="${cur.uid}"]`);
+                if (thumb) drawGridToCanvas(cur.pixels, thumb);
+            }
+
+            function renderSidebar() {
+                currencyCountBadge.textContent = currencies.length;
+                const q = searchQuery.trim().toLowerCase();
+                const filtered = currencies.filter(c => {
+                    const matchType = filterType === 'all' || c.type === filterType;
+                    const matchQuery = !q || c.name.toLowerCase().includes(q) || c.id.toLowerCase().includes(q);
+                    return matchType && matchQuery;
+                });
+
+                currencyListEl.innerHTML = '';
+                if (filtered.length === 0) {
+                    currencyListEl.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">لا توجد عملات مطابقة</div>`;
+                    return;
+                }
+
+                filtered.forEach(c => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = `currency-item w-full flex items-center gap-3 p-2.5 rounded-xl border border-surface-border bg-white hover:bg-surface-subtle text-right transition-all ${c.uid === activeUid ? 'active' : ''}`;
+
+                    const thumbWrap = document.createElement('div');
+                    thumbWrap.className = 'w-10 h-10 rounded-lg checkerboard-sm border border-slate-200 flex items-center justify-center shrink-0 overflow-hidden';
+                    const cv = document.createElement('canvas');
+                    cv.width = 16; cv.height = 16;
+                    cv.dataset.uid = c.uid;
+                    cv.className = 'pixelated w-8 h-8';
+                    drawGridToCanvas(c.pixels, cv);
+                    thumbWrap.appendChild(cv);
+
+                    const info = document.createElement('div');
+                    info.className = 'min-w-0 flex-1';
+                    const typeLabel = c.type === 'coin' ? 'معدنية' : 'ورقية';
+                    const typeCls = c.type === 'coin' ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-success-light text-success border-success-border';
+                    info.innerHTML = `
+                        <div class="text-xs font-bold text-slate-900 truncate">${c.name || 'بدون اسم'}</div>
+                        <div class="font-mono text-[10px] text-slate-500 truncate" dir="ltr">${c.id}</div>
+                        <div class="flex items-center gap-1.5 mt-1">
+                            <span class="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-surface-subtle border border-surface-border text-slate-700">${c.denomination}</span>
+                            <span class="text-[10px] font-medium px-1.5 py-0.5 rounded border ${typeCls}">${typeLabel}</span>
+                        </div>
+                    `;
+
+                    btn.appendChild(thumbWrap);
+                    btn.appendChild(info);
+                    btn.addEventListener('click', () => {
+                        activeUid = c.uid;
+                        syncFormFromActive();
+                        resetHistory();
+                        renderSidebar();
+                        renderEditor();
+                        saveState();
+                    });
+                    currencyListEl.appendChild(btn);
+                });
+            }
+
+            function renderUnifiedJson() {
+                const obj = {};
+                currencies.forEach(c => {
+                    const key = sanitizeId(c.id) || 'currency';
+                    obj[key] = {
+                        name: c.name || 'عملة',
+                        denomination: Math.max(1, parseInt(c.denomination, 10) || 1),
+                        type: c.type === 'coin' ? 'coin' : 'bill',
+                        image: c.image || `${key}.png`
+                    };
+                });
+                jsonOutput.textContent = JSON.stringify(obj, null, 2);
+
+                const cur = getActive();
+                if (cur) cmdGiveText.textContent = `/currency give ${sanitizeId(cur.id) || 'currency'} 5`;
+            }
+
+            function syncFormFromActive() {
+                const cur = getActive();
+                if (!cur) return;
+                inputId.value = cur.id;
+                inputName.value = cur.name;
+                inputDenom.value = cur.denomination;
+                chkAutoImage.checked = cur.autoImage !== false;
+                inputImage.value = cur.image;
+                typeDropdown.setValue(cur.type, true);
+                renderUnifiedJson();
+            }
+
+            // --- Drawing Logic ---
+            function getCellFromEvent(e) {
+                const rect = editorCanvas.getBoundingClientRect();
+                const x = Math.floor(((e.clientX - rect.left) / rect.width) * GRID);
+                const y = Math.floor(((e.clientY - rect.top) / rect.height) * GRID);
+                if (x < 0 || x >= GRID || y < 0 || y >= GRID) return null;
+                return { x, y };
+            }
+
+            function setPixelWithMirror(grid, x, y, val) {
+                grid[y][x] = val;
+                if (mirrorX) {
+                    const mx = GRID - 1 - x;
+                    grid[y][mx] = val;
+                }
+            }
+
+            function floodFill(grid, sx, sy, target, replacement) {
+                const q = [[sx, sy]];
+                const seen = new Set([`${sx},${sy}`]);
+                while (q.length) {
+                    const [cx, cy] = q.shift();
+                    grid[cy][cx] = replacement;
+                    for (const [nx, ny] of [[cx + 1, cy], [cx - 1, cy], [cx, cy + 1], [cx, cy - 1]]) {
+                        const k = `${nx},${ny}`;
+                        if (nx >= 0 && nx < GRID && ny >= 0 && ny < GRID && !seen.has(k) && grid[ny][nx] === target) {
+                            seen.add(k);
+                            q.push([nx, ny]);
+                        }
+                    }
+                }
+            }
+
+            function applyDrawingAt(x, y, isStart) {
+                const cur = getActive();
+                if (tool === 'pen') {
+                    setPixelWithMirror(cur.pixels, x, y, color);
+                    if (isStart) addRecentColor(color);
+                    renderEditor();
+                } else if (tool === 'eraser') {
+                    setPixelWithMirror(cur.pixels, x, y, null);
+                    renderEditor();
+                } else if (tool === 'fill' && isStart) {
+                    const target = cur.pixels[y][x];
+                    if (target !== color) {
+                        floodFill(cur.pixels, x, y, target, color);
+                        addRecentColor(color);
+                        renderEditor();
+                        pushHistory();
+                    }
+                    isDrawing = false;
+                } else if (tool === 'picker' && isStart) {
+                    const picked = cur.pixels[y][x];
+                    if (picked) {
+                        setColor(picked, true);
+                        selectTool('pen');
+                        showToast(`تم التقاط اللون ${picked}`, 'colorize');
+                    }
+                    isDrawing = false;
+                }
+            }
+
+            editorCanvas.addEventListener('pointerdown', (e) => {
+                e.preventDefault();
+                const pos = getCellFromEvent(e);
+                if (!pos) return;
+                isDrawing = true;
+                applyDrawingAt(pos.x, pos.y, true);
+            });
+
+            editorCanvas.addEventListener('pointermove', (e) => {
+                const pos = getCellFromEvent(e);
+                cursorCoords.textContent = pos ? `X: ${pos.x + 1} , Y: ${pos.y + 1}` : 'X: - , Y: -';
+                if (isDrawing && pos && (tool === 'pen' || tool === 'eraser')) {
+                    applyDrawingAt(pos.x, pos.y, false);
+                }
+            });
+
+            window.addEventListener('pointerup', () => {
+                if (isDrawing) {
+                    isDrawing = false;
+                    pushHistory();
+                }
+            });
+
+            editorCanvas.addEventListener('pointerleave', () => {
+                cursorCoords.textContent = 'X: - , Y: -';
+            });
+
+            // --- Colors & Tools ---
+            function setColor(hex, addRecent = false) {
+                color = hex.toLowerCase();
+                colorPicker.value = color;
+                colorHexLabel.textContent = color;
+                if (addRecent) addRecentColor(color);
+            }
+
+            function addRecentColor(hex) {
+                recentColors = [hex, ...recentColors.filter(c => c !== hex)].slice(0, 6);
+                recentColorsRow.innerHTML = '';
+                recentColors.forEach(h => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'w-5 h-5 rounded-md border border-black/15 hover:scale-110 transition-transform';
+                    b.style.backgroundColor = h;
+                    b.title = h;
+                    b.addEventListener('click', () => { setColor(h); selectTool('pen'); });
+                    recentColorsRow.appendChild(b);
+                });
+            }
+
+            function renderPalette() {
+                paletteGrid.innerHTML = '';
+                PALETTE.forEach(hex => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'w-full aspect-square rounded-md border border-black/15 hover:scale-110 transition-transform';
+                    b.style.backgroundColor = hex;
+                    b.title = hex;
+                    b.addEventListener('click', () => {
+                        setColor(hex);
+                        if (tool === 'eraser' || tool === 'picker') selectTool('pen');
+                    });
+                    paletteGrid.appendChild(b);
+                });
+            }
+
+            function selectTool(t) {
+                tool = t;
+                document.querySelectorAll('.tool-btn').forEach(b => b.classList.toggle('active', b.dataset.tool === t));
+            }
+
+            document.querySelectorAll('.tool-btn').forEach(b => b.addEventListener('click', () => selectTool(b.dataset.tool)));
+            colorPicker.addEventListener('input', (e) => { setColor(e.target.value, false); if (tool === 'eraser' || tool === 'picker') selectTool('pen'); });
+            colorPicker.addEventListener('change', (e) => setColor(e.target.value, true));
+
+            btnMirrorX.addEventListener('click', () => {
+                mirrorX = !mirrorX;
+                btnMirrorX.classList.toggle('active-alt', mirrorX);
+                renderEditor();
+                showToast(mirrorX ? 'تم تفعيل التناظر الأفقي X' : 'تم إيقاف التناظر الأفقي', 'flip');
+            });
+
+            btnToggleGrid.addEventListener('click', () => {
+                showGrid = !showGrid;
+                btnToggleGrid.classList.toggle('bg-primary-light', showGrid);
+                btnToggleGrid.classList.toggle('text-primary', showGrid);
+                btnToggleGrid.classList.toggle('border-primary-border', showGrid);
+                renderEditor();
+            });
+
+            btnUndo.addEventListener('click', () => {
+                if (historyIdx > 0) {
+                    historyIdx--;
+                    getActive().pixels = cloneGrid(history[historyIdx]);
+                    renderEditor();
+                    updateHistoryBtns();
+                    saveState();
+                }
+            });
+
+            btnRedo.addEventListener('click', () => {
+                if (historyIdx < history.length - 1) {
+                    historyIdx++;
+                    getActive().pixels = cloneGrid(history[historyIdx]);
+                    renderEditor();
+                    updateHistoryBtns();
+                    saveState();
+                }
+            });
+
+            // --- Templates Setup ---
+            function applyTemplate(tpl) {
+                const cur = getActive();
+                cur.pixels = cloneGrid(tpl.grid);
+                cur.type = tpl.type;
+                typeDropdown.setValue(tpl.type, true);
+                templateDropdown.setValue(tpl.id, true);
+                renderEditor();
+                renderSidebar();
+                renderUnifiedJson();
+                pushHistory();
+                showToast(`تم تطبيق قالب: ${tpl.name}`, 'style');
+            }
+
+            const filterDropdown = setupDropdown('dropdownFilter', (val) => {
+                filterType = val;
+                renderSidebar();
+            });
+
+            const typeDropdown = setupDropdown('dropdownType', (val) => {
+                const cur = getActive();
+                if (!cur) return;
+                cur.type = val;
+                renderSidebar();
+                renderUnifiedJson();
+                saveState();
+            });
+
+            // Populate template dropdown options & quick buttons
+            const tplOptionsContainer = document.getElementById('templateDropdownOptions');
+            const quickTemplatesRow = document.getElementById('quickTemplatesRow');
+            TEMPLATES.forEach(tpl => {
+                const opt = document.createElement('button');
+                opt.type = 'button';
+                opt.className = 'c-dropdown-option w-full flex items-center justify-between px-3 py-2 text-xs font-medium text-slate-700 hover:bg-surface-subtle transition-colors';
+                opt.dataset.value = tpl.id;
+                opt.dataset.label = tpl.name;
+                opt.dataset.swatch = tpl.swatch;
+                opt.innerHTML = `
+                    <span class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-sm border border-black/15" style="background:${tpl.swatch}"></span>
+                        ${tpl.name}
+                    </span>
+                    <span class="material-symbols-rounded text-primary text-base check-icon hidden">check</span>
+                `;
+                tplOptionsContainer.appendChild(opt);
+
+                const qBtn = document.createElement('button');
+                qBtn.type = 'button';
+                qBtn.className = 'flex flex-col items-center gap-1 p-1.5 rounded-xl border border-surface-border bg-surface-subtle hover:bg-slate-100 transition-colors';
+                const cv = document.createElement('canvas');
+                cv.width = 16; cv.height = 16;
+                cv.className = 'pixelated w-8 h-8 checkerboard-sm rounded border border-slate-200';
+                drawGridToCanvas(tpl.grid, cv);
+                const lbl = document.createElement('span');
+                lbl.className = 'text-[10px] font-medium text-slate-700 truncate w-full text-center';
+                lbl.textContent = tpl.name;
+                qBtn.appendChild(cv);
+                qBtn.appendChild(lbl);
+                qBtn.addEventListener('click', () => applyTemplate(tpl));
+                quickTemplatesRow.appendChild(qBtn);
+            });
+
+            const templateDropdown = setupDropdown('dropdownTemplate', (val) => {
+                const tpl = TEMPLATES.find(t => t.id === val);
+                if (tpl) applyTemplate(tpl);
+            });
+
+            // --- Currency Library Actions ---
+            librarySearch.addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                renderSidebar();
+            });
+
+            document.getElementById('btnNewCurrency').addEventListener('click', () => {
+                const idx = currencies.length + 1;
+                const newId = `currency_${idx}`;
+                const next = {
+                    uid: makeUid(),
+                    id: newId,
+                    name: `عملة جديدة ${idx}`,
+                    denomination: 10,
+                    type: 'bill',
+                    image: `${newId}.png`,
+                    autoImage: true,
+                    pixels: cloneGrid(TEMPLATES[1].grid)
+                };
+                currencies.push(next);
+                activeUid = next.uid;
+                syncFormFromActive();
+                resetHistory();
+                renderSidebar();
+                renderEditor();
+                saveState();
+                showToast('تم إنشاء عملة جديدة', 'add_circle');
+            });
+
+            document.getElementById('btnDuplicateCurrency').addEventListener('click', () => {
+                const cur = getActive();
+                if (!cur) return;
+                const copyId = `${sanitizeId(cur.id)}_copy`;
+                const dup = {
+                    uid: makeUid(),
+                    id: copyId,
+                    name: `${cur.name} (نسخة)`,
+                    denomination: cur.denomination,
+                    type: cur.type,
+                    image: `${copyId}.png`,
+                    autoImage: true,
+                    pixels: cloneGrid(cur.pixels)
+                };
+                currencies.push(dup);
+                activeUid = dup.uid;
+                syncFormFromActive();
+                resetHistory();
+                renderSidebar();
+                renderEditor();
+                saveState();
+                showToast('تم تكرار العملة بنجاح', 'content_copy');
+            });
+
+            document.getElementById('btnDeleteCurrency').addEventListener('click', () => {
+                if (currencies.length <= 1) {
+                    showToast('يجب أن تبقى عملة واحدة على الأقل', 'warning', true);
+                    return;
+                }
+                const cur = getActive();
+                document.getElementById('deleteTargetName').textContent = `${cur.name} (${cur.id})`;
+                openModal('modalDelete');
+            });
+
+            document.getElementById('btnConfirmDelete').addEventListener('click', () => {
+                currencies = currencies.filter(c => c.uid !== activeUid);
+                activeUid = currencies[0].uid;
+                closeModal('modalDelete');
+                syncFormFromActive();
+                resetHistory();
+                renderSidebar();
+                renderEditor();
+                saveState();
+                showToast('تم حذف العملة', 'delete');
+            });
+
+            document.getElementById('btnClearCanvas').addEventListener('click', () => openModal('modalClear'));
+            document.getElementById('btnConfirmClear').addEventListener('click', () => {
+                getActive().pixels = emptyGrid();
+                closeModal('modalClear');
+                renderEditor();
+                pushHistory();
+                showToast('تم مسح اللوحة بالكامل', 'delete_sweep');
+            });
+
+            document.querySelectorAll('[data-close-modal]').forEach(btn => {
+                btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+            });
+
+            // --- Form Inputs ---
+            inputId.addEventListener('input', () => {
+                const cur = getActive();
+                const clean = sanitizeId(inputId.value);
+                cur.id = clean;
+                if (chkAutoImage.checked) {
+                    cur.image = `${clean || 'currency'}.png`;
+                    inputImage.value = cur.image;
+                }
+                renderSidebar();
+                renderUnifiedJson();
+                saveState();
+            });
+
+            inputName.addEventListener('input', () => {
+                getActive().name = inputName.value;
+                renderSidebar();
+                renderUnifiedJson();
+                saveState();
+            });
+
+            inputDenom.addEventListener('input', () => {
+                getActive().denomination = Math.max(1, parseInt(inputDenom.value, 10) || 1);
+                renderSidebar();
+                renderUnifiedJson();
+                saveState();
+            });
+
+            chkAutoImage.addEventListener('change', () => {
+                const cur = getActive();
+                cur.autoImage = chkAutoImage.checked;
+                if (cur.autoImage) {
+                    cur.image = `${sanitizeId(cur.id) || 'currency'}.png`;
+                    inputImage.value = cur.image;
+                }
+                renderUnifiedJson();
+                saveState();
+            });
+
+            inputImage.addEventListener('input', () => {
+                const cur = getActive();
+                chkAutoImage.checked = false;
+                cur.autoImage = false;
+                cur.image = inputImage.value.trim();
+                renderUnifiedJson();
+                saveState();
+            });
+
+            // --- Export / Import ---
+            function downloadBlob(blob, filename) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+
+            function downloadCurrencyPng(cur) {
+                const tmp = document.createElement('canvas');
+                tmp.width = GRID; tmp.height = GRID;
+                drawGridToCanvas(cur.pixels, tmp);
+                const fname = (cur.image || `${sanitizeId(cur.id) || 'currency'}.png`).replace(/\.png$/i, '') + '.png';
+                return new Promise(resolve => {
+                    tmp.toBlob(blob => {
+                        if (blob) downloadBlob(blob, fname);
+                        resolve();
+                    }, 'image/png');
+                });
+            }
+
+            document.getElementById('btnDownloadSinglePng').addEventListener('click', async () => {
+                const cur = getActive();
+                await downloadCurrencyPng(cur);
+                showToast(`تم تحميل ${cur.image}`, 'download');
+            });
+
+            document.getElementById('btnDownloadAllPng').addEventListener('click', async () => {
+                for (let i = 0; i < currencies.length; i++) {
+                    await downloadCurrencyPng(currencies[i]);
+                    await new Promise(r => setTimeout(r, 180));
+                }
+                showToast(`تم تحميل ${currencies.length} صورة PNG`, 'collections');
+            });
+
+            function downloadUnifiedJson() {
+                const blob = new Blob([jsonOutput.textContent], { type: 'application/json;charset=utf-8' });
+                downloadBlob(blob, 'currencies.json');
+                showToast('تم تحميل ملف currencies.json', 'download');
+            }
+            document.getElementById('btnDownloadJson').addEventListener('click', downloadUnifiedJson);
+            document.getElementById('btnDownloadJsonTop').addEventListener('click', downloadUnifiedJson);
+
+            document.getElementById('btnCopyFullJson').addEventListener('click', () => copyText(jsonOutput.textContent, 'تم نسخ ملف currencies.json الكامل'));
+            document.getElementById('btnCopyReload').addEventListener('click', () => copyText('/currency reload', 'تم نسخ أمر التحديث'));
+            document.getElementById('btnCopyGive').addEventListener('click', () => copyText(cmdGiveText.textContent, 'تم نسخ أمر الإعطاء'));
+
+            // Import PNG to canvas
+            const importPngInput = document.getElementById('importPngInput');
+            document.getElementById('btnImportPng').addEventListener('click', () => importPngInput.click());
+            importPngInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const tmp = document.createElement('canvas');
+                        tmp.width = GRID; tmp.height = GRID;
+                        const ctx = tmp.getContext('2d');
+                        ctx.imageSmoothingEnabled = false;
+                        ctx.drawImage(img, 0, 0, GRID, GRID);
+                        const data = ctx.getImageData(0, 0, GRID, GRID).data;
+                        const g = emptyGrid();
+                        for (let y = 0; y < GRID; y++) {
+                            for (let x = 0; x < GRID; x++) {
+                                const i = (y * GRID + x) * 4;
+                                if (data[i + 3] > 16) {
+                                    g[y][x] = '#' + [data[i], data[i + 1], data[i + 2]].map(v => v.toString(16).padStart(2, '0')).join('');
+                                }
+                            }
+                        }
+                        getActive().pixels = g;
+                        renderEditor();
+                        pushHistory();
+                        showToast('تم استيراد الصورة وتحويلها إلى 16×16', 'image');
+                    };
+                    img.onerror = () => showToast('تعذر قراءة الصورة', 'error', true);
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+                e.target.value = '';
+            });
+
+            // Import JSON Modal
+            document.getElementById('btnOpenImportJson').addEventListener('click', () => {
+                document.getElementById('importJsonTextarea').value = '';
+                openModal('modalImportJson');
+            });
+
+            const modeMerge = document.getElementById('modeMerge');
+            const modeReplace = document.getElementById('modeReplace');
+            modeMerge.addEventListener('click', () => {
+                importMode = 'merge';
+                modeMerge.className = 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-primary shadow-sm transition-all';
+                modeReplace.className = 'px-2.5 py-1 rounded-lg text-[11px] font-medium text-slate-600 transition-all';
+            });
+            modeReplace.addEventListener('click', () => {
+                importMode = 'replace';
+                modeReplace.className = 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-primary shadow-sm transition-all';
+                modeMerge.className = 'px-2.5 py-1 rounded-lg text-[11px] font-medium text-slate-600 transition-all';
+            });
+
+            const importJsonFileInput = document.getElementById('importJsonFileInput');
+            document.getElementById('btnPickJsonFile').addEventListener('click', () => importJsonFileInput.click());
+            importJsonFileInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => document.getElementById('importJsonTextarea').value = ev.target.result;
+                reader.readAsText(file);
+                e.target.value = '';
+            });
+
+            document.getElementById('btnApplyImportJson').addEventListener('click', () => {
+                const raw = document.getElementById('importJsonTextarea').value.trim();
+                if (!raw) {
+                    showToast('الرجاء لصق أو اختيار ملف JSON أولاً', 'warning', true);
+                    return;
+                }
+                try {
+                    const parsed = JSON.parse(raw);
+                    if (typeof parsed !== 'object' || Array.isArray(parsed) || !parsed) {
+                        throw new Error('Invalid format');
+                    }
+                    const imported = Object.entries(parsed).map(([k, v]) => {
+                        const clean = sanitizeId(k) || 'currency';
+                        const type = v?.type === 'coin' ? 'coin' : 'bill';
+                        return {
+                            uid: makeUid(),
+                            id: clean,
+                            name: String(v?.name || clean),
+                            denomination: Math.max(1, parseInt(v?.denomination, 10) || 1),
+                            type,
+                            image: String(v?.image || `${clean}.png`),
+                            autoImage: false,
+                            pixels: cloneGrid(type === 'coin' ? TEMPLATES[3].grid : TEMPLATES[0].grid)
+                        };
+                    });
+
+                    if (imported.length === 0) {
+                        showToast('الملف لا يحتوي على عملات', 'warning', true);
+                        return;
+                    }
+
+                    if (importMode === 'replace') {
+                        currencies = imported;
+                    } else {
+                        imported.forEach(item => {
+                            const existing = currencies.find(c => c.id === item.id);
+                            if (existing) {
+                                existing.name = item.name;
+                                existing.denomination = item.denomination;
+                                existing.type = item.type;
+                                existing.image = item.image;
+                            } else {
+                                currencies.push(item);
+                            }
+                        });
+                    }
+                    activeUid = currencies[0].uid;
+                    closeModal('modalImportJson');
+                    syncFormFromActive();
+                    resetHistory();
+                    renderSidebar();
+                    renderEditor();
+                    saveState();
+                    showToast(`تم استيراد ${imported.length} عملة بنجاح`, 'upload_file');
+                } catch {
+                    showToast('صيغة ملف JSON غير صالحة', 'error', true);
+                }
+            });
+
+            // Keyboard shortcuts
+            window.addEventListener('keydown', (e) => {
+                if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+                if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+                    e.preventDefault();
+                    e.shiftKey ? btnRedo.click() : btnUndo.click();
+                } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
+                    e.preventDefault();
+                    btnRedo.click();
+                } else if (e.key.toLowerCase() === 'p') selectTool('pen');
+                else if (e.key.toLowerCase() === 'e') selectTool('eraser');
+                else if (e.key.toLowerCase() === 'g') selectTool('fill');
+                else if (e.key.toLowerCase() === 'i') selectTool('picker');
+                else if (e.key.toLowerCase() === 'm') btnMirrorX.click();
+            });
+
+            // --- Boot ---
+            loadState();
+            renderPalette();
+            addRecentColor('#2c6e49');
+            filterDropdown.setValue('all', true);
+            syncFormFromActive();
+            resetHistory();
+            renderSidebar();
+            renderEditor();
+        })();
+    </script>
+</body>
+</html>
