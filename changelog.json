@@ -1,5 +1,21 @@
 [
   {
+    "version": "1.7.0",
+    "date": "2026-12-23T16:16:08.613Z",
+    "added": [
+      "BrandonsCore-1.21.1-3.2.1.309.jar",
+      "copycats-3.0.11+mc.1.21.1-neoforge.jar",
+      "Draconic-Evolution-1.21.1-3.1.4.633.jar",
+      "JourneyMap-Teams-neoforge-1.21.1-1.3.1.jar",
+      "mapfrontiers-ownership-transfer-1.21.1-neoforge-0.1.0-beta.3.jar",
+      "Mintage-V1.1.0.jar",
+      "tabs_sections-1.1.0.jar",
+      "uilib-neoforge-9.1.0.jar"
+    ],
+    "updated": [],
+    "removed": []
+  },
+  {
     "version": "1.6.1",
     "date": "2026-12-22T21:05:27.381Z",
     "added": [

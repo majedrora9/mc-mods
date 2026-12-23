@@ -1,6 +1,6 @@
 {
-  "version": "1.6.1",
-  "updatedAt": "2026-12-22T21:05:27.381Z",
+  "version": "1.7.0",
+  "updatedAt": "2026-12-23T16:16:08.613Z",
   "repo": "majedrora9/mc-mods",
   "releaseTag": "mods-latest",
   "mods": [
@@ -73,6 +73,13 @@
       "size": 37653,
       "hash": "0f76d46f2f18eb67e67c7974170d7b27deb66473396461c8dc50d6949de1449b",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/better-advanced-tooltips-2101.1.0-build.5.jar"
+    },
+    {
+      "file": "BrandonsCore-1.21.1-3.2.1.309.jar",
+      "baseName": "brandonscore",
+      "size": 1385131,
+      "hash": "076b44de51c606e6cdd89694ac0a879fc028d4f0103880ef44f47dbcc69f1d23",
+      "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/BrandonsCore-1.21.1-3.2.1.309.jar"
     },
     {
       "file": "BuildingWands_3.3.4_release_neoforge_1.21.1.jar",
@@ -150,6 +157,13 @@
       "size": 77540,
       "hash": "369bbadd4b389884dcbe84f3d9fb0133167af9bc9b37d6912f44d35c9bb62aef",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/Controlling-neoforge-1.21.1-19.0.7.jar"
+    },
+    {
+      "file": "copycats-3.0.11+mc.1.21.1-neoforge.jar",
+      "baseName": "copycats",
+      "size": 1805121,
+      "hash": "eab9c71e0cc133c38f1063fc9c892599207240a1f0559ce1e3ecddc4ad7aa759",
+      "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/copycats-3.0.11%2Bmc.1.21.1-neoforge.jar"
     },
     {
       "file": "create_bitterballen+1.21.1-1.0.4.jar",
@@ -276,6 +290,13 @@
       "size": 52914,
       "hash": "3782905033b366c6f7383ef11102f381d85b5fe306446ec86527f043a8774ed8",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/display_case-neoforge-1.21.1-1.2.jar"
+    },
+    {
+      "file": "Draconic-Evolution-1.21.1-3.1.4.633.jar",
+      "baseName": "draconic-evolution",
+      "size": 6046229,
+      "hash": "e89f3a23a5478e35099905d7c08f9f6a2ff70289e964904e91f06a7ceeed39b5",
+      "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/Draconic-Evolution-1.21.1-3.1.4.633.jar"
     },
     {
       "file": "dynamiducts-1.21.1-NeoForge-1.1.1.jar",
@@ -565,6 +586,13 @@
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/journeymap-neoforge-1.21.1-6.0.11.jar"
     },
     {
+      "file": "JourneyMap-Teams-neoforge-1.21.1-1.3.1.jar",
+      "baseName": "journeymap-teams",
+      "size": 217714,
+      "hash": "a867880dbc6418fbe465a06ca16fc26a67e68092f80c051e752e0cd5abd09526",
+      "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/JourneyMap-Teams-neoforge-1.21.1-1.3.1.jar"
+    },
+    {
       "file": "justzoom_neoforge_3.1.0_MC_1.21.1.jar",
       "baseName": "justzoom",
       "size": 168109,
@@ -649,6 +677,13 @@
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/MapFrontiers-1.21.1-neoforge-3.0.0-beta.14.jar"
     },
     {
+      "file": "mapfrontiers-ownership-transfer-1.21.1-neoforge-0.1.0-beta.3.jar",
+      "baseName": "mapfrontiers-ownership-transfer",
+      "size": 20043,
+      "hash": "65a59ffd48145d09032e9efe64d001f3fe95fb7f00a80fe8c443409602c7a5dd",
+      "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/mapfrontiers-ownership-transfer-1.21.1-neoforge-0.1.0-beta.3.jar"
+    },
+    {
       "file": "mcw-bridges-3.1.2-mc1.21.1neoforge.jar",
       "baseName": "mcw-bridges",
       "size": 661387,
@@ -717,6 +752,13 @@
       "size": 347249,
       "hash": "c42510938584eda0aae134003e367d745fd32ceac1836221cecac4cbc7bfa3a1",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/mezz_config-1.21.1-neoforge-0.7.1-standalone.jar"
+    },
+    {
+      "file": "Mintage-V1.1.0.jar",
+      "baseName": "mintage",
+      "size": 327582,
+      "hash": "f87025188faacd1e34a730e6214a2923cb15dae78ae26d091e515b103c6b9d22",
+      "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/Mintage-V1.1.0.jar"
     },
     {
       "file": "mob_grinding_utils-1.1.10+mc1.21.1.jar",
@@ -943,6 +985,13 @@
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/supermartijn642corelib-1.1.26b-neoforge-mc1.21.jar"
     },
     {
+      "file": "tabs_sections-1.1.0.jar",
+      "baseName": "tabs_sections",
+      "size": 59126,
+      "hash": "1194e60ae5fc0b10a7986a8742c06c569c7b1cf5fd45b61ff1bc2e71013ae2af",
+      "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/tabs_sections-1.1.0.jar"
+    },
+    {
       "file": "tacz-neoforge-1.21.1-1.2.0-hotfix2.jar",
       "baseName": "tacz",
       "size": 68563537,
@@ -969,6 +1018,13 @@
       "size": 20554,
       "hash": "93633a6c94aa8995eed9fda564fc5ee47f2aafa106eb95b89d31b71eeb3066ef",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/TwerkCropGrowth-neoforge-1.21.1-3.0.0.jar"
+    },
+    {
+      "file": "uilib-neoforge-9.1.0.jar",
+      "baseName": "uilib",
+      "size": 112636,
+      "hash": "c605c1b12e687debe54d142281c508a2e8d8e363374ae7f718419a67a00c6be8",
+      "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/uilib-neoforge-9.1.0.jar"
     },
     {
       "file": "upgraded-iron-chests-1.5.1.jar",
