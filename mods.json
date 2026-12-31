@@ -1,6 +1,6 @@
 {
-  "version": "1.7.3",
-  "updatedAt": "2026-12-30T16:06:10.354Z",
+  "version": "1.7.4",
+  "updatedAt": "2026-12-31T08:44:16.388Z",
   "repo": "majedrora9/mc-mods",
   "releaseTag": "mods-latest",
   "mods": [
@@ -824,11 +824,11 @@
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/Patchouli-1.21.1-93-NEOFORGE.jar"
     },
     {
-      "file": "pathmaker-0.6.2+neoforge1.21.1.jar",
+      "file": "pathmaker-0.7.1-neoforge1.21.1.jar",
       "baseName": "pathmaker",
-      "size": 190702,
-      "hash": "9ec7165c18ba043622ee30273d050946376c7075b503ff4ad7cb7cfa0380cb9b",
-      "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/pathmaker-0.6.2%2Bneoforge1.21.1.jar"
+      "size": 272833,
+      "hash": "70ebe8578823bd2b517cdc26aeea86d3c886108b71819350d15773aa03cddb72",
+      "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/pathmaker-0.7.1-neoforge1.21.1.jar"
     },
     {
       "file": "powergrid-mc1.21.1-0.6.2.jar",
@@ -885,6 +885,13 @@
       "size": 76369,
       "hash": "cc509060833736fb650aa4c36b1ce33a7eeeb9ca6e9f8e80a7c951c9e7487b24",
       "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/ritchiesprojectilelib-2.1.2%2Bmc.1.21.1-neoforge.jar"
+    },
+    {
+      "file": "rivermaker-0.3.0-neoforge1.21.1.jar",
+      "baseName": "rivermaker",
+      "size": 147863,
+      "hash": "39ef5a28296aaaef5aadb8acd122b9d28188fa6373d0235dbcd5756731d8b287",
+      "url": "https://github.com/majedrora9/mc-mods/releases/download/mods-latest/rivermaker-0.3.0-neoforge1.21.1.jar"
     },
     {
       "file": "sable_ships-1.0.0-release.jar",
