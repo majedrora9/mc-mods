@@ -1,5 +1,21 @@
 [
   {
+    "version": "1.8.0",
+    "date": "2027-01-01T18:34:28.501Z",
+    "added": [
+      "C.M.A_Transport_Pack _v.3.3-1.21.1.jar",
+      "Immersive-Vehicles-1.21.1-25.0.0.jar",
+      "MTS Official Pack-1.21.1-V30.jar",
+      "OAmP-1.21.1-V4.jar",
+      "R.A.G.E 3.0_beta2_1.16.5-26.1.jar",
+      "SaltyFishVehicle_mc121_Beta_V1.3.5_iconfix.jar"
+    ],
+    "updated": [],
+    "removed": [
+      "EverlastingWinter-1.2.0-NeoForge-mc1.21.1.jar"
+    ]
+  },
+  {
     "version": "1.7.4",
     "date": "2026-12-31T08:44:16.388Z",
     "added": [
